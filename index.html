@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Road to San Juan</title>
+<meta name="claude:search" content="A 12-week bike training plan app for the bike leg of a half-iron-distance triathlon relay. It shows today's workout with a guided interval timer, must-do and bonus sessions, hotel workout options for travel days, goals to hit along the way, and a ride log with knee and elbow check-ins. A phone-first training planner with a sea-blue and sun-yellow look.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="San Juan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* Layout idea: one phone-width column and a bottom tab bar. Sea-mist page, deep-water ink, sea-blue accent; sun yellow marks must-do sessions. Road-sign condensed numerals over a high-legibility body face. */
+  --bg:#EDF2F3; --surface:#FFFFFF; --ink:#0F2B36; --muted:#4A626D; --line:#CFDBDF; --tint:#DFECF0;
+  --sea:#0A6C8A; --on-sea:#FFFFFF; --sun:#F5B700; --on-sun:#2A2000; --coral:#C9542E;
+  --good:#23774A; --warn:#8F5B05; --bad:#B3372F; --warn-bg:#FBF0D5; --bad-bg:#FBE4E1; --good-bg:#DDF1E5;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1A20;--surface:#12272F;--ink:#E9F2F4;--muted:#A0B6BE;--line:#27434D;--tint:#183640;--sea:#52BBD9;--on-sea:#06222B;--sun:#F6C22F;--on-sun:#2A2000;--coral:#F08A63;--good:#63C48B;--warn:#E7B458;--bad:#F2857A;--warn-bg:#3A2E10;--bad-bg:#41201D;--good-bg:#15382A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1A20;--surface:#12272F;--ink:#E9F2F4;--muted:#A0B6BE;--line:#27434D;--tint:#183640;--sea:#52BBD9;--on-sea:#06222B;--sun:#F6C22F;--on-sun:#2A2000;--coral:#F08A63;--good:#63C48B;--warn:#E7B458;--bad:#F2857A;--warn-bg:#3A2E10;--bad-bg:#41201D;--good-bg:#15382A;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--body);-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.top-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-weight:700;font-size:21px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.brand small{display:block;font:400 14px/1.2 var(--body);color:var(--muted);text-transform:none;letter-spacing:0}
+.count{font-family:var(--display);font-weight:700;font-size:18px;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+main{max-width:560px;margin:0 auto;padding:16px 16px calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{background:none;border:0;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-top:3px solid transparent;min-height:60px}
+.tab svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--sea);border-top-color:var(--sea)}
+</style>
+<header class="top"><div class="top-in">
+  <div class="brand">Road to San Juan<small id="sub">56 miles on the bike</small></div>
+  <div class="count" id="count"></div>
+</div></header>
+
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card.today{border:2px solid var(--ink);padding:18px}
+.card.done{border-color:var(--good)}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.badge{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.badge.must{background:var(--sun);color:var(--on-sun)}
+.badge.bonus{border:1.5px solid var(--muted);color:var(--muted);padding:1.5px 8px}
+.badge.ok{background:var(--good-bg);color:var(--good)}
+.badge.away{background:var(--tint);color:var(--ink)}
+.badge.phase{background:var(--tint);color:var(--ink)}
+.w-title{font-size:38px}
+.big{font-family:var(--display);font-weight:700;font-size:54px;line-height:.95;font-variant-numeric:tabular-nums}
+.big small{font-size:22px;font-weight:600;color:var(--muted);margin-left:6px}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.effort{background:var(--tint);border-radius:10px;padding:10px 12px}
+.effort b{font-family:var(--display);font-size:20px;letter-spacing:.03em;text-transform:uppercase}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;background:var(--surface)}
+.bar i{display:block;min-width:3px}
+.p-aero{background:var(--sea)} .p-up{background:var(--coral)} .p-seat{background:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--sea)}
+.legend .l-plan::before{background:var(--tint);outline:1px solid var(--line)} .legend .l-up::before{background:var(--coral)} .legend .l-seat::before{background:var(--muted)}
+ol.steps,ul.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:50px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer;flex:1 1 auto;text-align:center}
+.btn.primary{background:var(--sea);border-color:var(--sea);color:var(--on-sea);font-size:19px;flex-basis:100%;min-height:58px}
+.btn.ghost{border-color:transparent;color:var(--muted);text-decoration:underline;flex:0 1 auto;min-height:44px}
+.btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.note{border-radius:10px;padding:10px 12px;border-left:5px solid var(--sea);background:var(--tint)}
+.note.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.note.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.note.good{border-left-color:var(--good);background:var(--good-bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:46px;padding:8px 14px;border-radius:23px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt{display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--surface);text-align:left;width:100%}
+.opt[aria-pressed="true"]{border:2.5px solid var(--sea);padding:11px}
+.opt h3{font-size:24px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:10px;font-size:13px;color:var(--muted);border:1.5px solid transparent;background:none;cursor:pointer;min-height:66px}
+.dot.is-today{border-color:var(--ink);color:var(--ink);font-weight:700}
+.dot b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;border:2px solid var(--line);color:var(--ink)}
+.dot .m{border-color:var(--sun);background:var(--sun);color:var(--on-sun)}
+.dot .b{border-color:var(--muted);border-style:dashed}
+.dot .d{border-color:var(--good);background:var(--good);color:#fff}
+.dot .s{border-color:var(--line);color:var(--muted)}
+.meter{height:14px;border-radius:7px;background:var(--tint);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sea);border-radius:7px}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li .grow{flex:1;min-width:0}
+.li button.link{background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%}
+.li-t{font-weight:700}
+.plane{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none}
+.plane[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.plane svg{width:22px;height:22px}
+.wk{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wk.cur{border:2px solid var(--ink)}
+.wk-h{width:100%;background:none;border:0;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;text-align:left}
+.bib{font-family:var(--display);font-weight:700;font-size:26px;width:48px;height:48px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none;font-variant-numeric:tabular-nums}
+.wk-b{padding:0 14px 8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile .n{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.ms{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.ms:first-child{border-top:0}
+.ms .mk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-weight:700;font-size:15px}
+.ms.hit .mk{background:var(--good);border-color:var(--good);color:#fff}
+.ms.next .mk{border-color:var(--sun);background:var(--sun);color:var(--on-sun)}
+.chart{width:100%;height:auto;display:block}
+.chart text{font:12px var(--body);fill:var(--muted)}
+.chart .plan{fill:var(--tint);stroke:var(--line)}
+.chart .did{fill:var(--sea)}
+.chart .grid{stroke:var(--line);stroke-dasharray:3 4}
+.chart .cur{fill:var(--ink);font-weight:700}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:left}
+tr:first-child th{border-top:0;color:var(--muted);font-weight:400;font-size:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lab{font-weight:700}
+.field input,.field textarea{min-height:50px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);width:100%}
+.stepper{display:flex;gap:8px;align-items:center}
+.stepper input{text-align:center;font-family:var(--display);font-size:30px;font-weight:700;max-width:130px}
+.stepper button{width:56px;height:50px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:24px;font-weight:700;cursor:pointer}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+summary{font-family:var(--display);font-weight:700;font-size:25px;padding:14px 0;cursor:pointer}
+details>div{padding-bottom:16px;display:flex;flex-direction:column;gap:10px}
+details p,details ul{margin:0}
+details ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(5,20,26,.55);display:none;align-items:flex-end;justify-content:center}
+.scrim.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{width:46px;height:46px;border-radius:23px;border:1.5px solid var(--line);background:var(--surface);font-size:22px;cursor:pointer;flex:none}
+.timer{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;background:var(--bg);padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));gap:14px}
+.timer.open{display:flex}
+.t-pos{font-family:var(--display);font-weight:700;font-size:64px;line-height:.95;text-transform:uppercase;padding:18px;border-radius:16px;color:#fff;text-align:center}
+.t-pos.aero{background:#0A6C8A}.t-pos.up{background:#C9542E}.t-pos.seat{background:#3F5661}.t-pos.fin{background:#23774A}
+.t-clock{font-family:var(--display);font-weight:700;font-size:112px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.t-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;display:none;max-width:90%}
+.toast.open{display:block}
+</style>
+<main id="app"><div class="card"><div class="eyebrow">Loading</div><p>Loading your plan.</p></div></main>
+
+<nav class="tabs" aria-label="Sections"><div class="tabs-in">
+  <button class="tab" data-a="nav" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Today</button>
+  <button class="tab" data-a="nav" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</button>
+  <button class="tab" data-a="nav" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
+  <button class="tab" data-a="nav" data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 0 2 2h13v-4"/></svg>Guide</button>
+</div></nav>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="timer" id="timer" role="dialog" aria-modal="true" aria-label="Ride timer"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const DAY=864e5, pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const a=String(k).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const n=window.__now?new Date(window.__now):new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const diffDays=(a,b)=>Math.round((a-b)/DAY);
+const round5=n=>Math.round(n/5)*5;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h '+pad(m%60)};
+const dShort=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const dDay=d=>d.toLocaleDateString('en-US',{weekday:'short'});
+const dLong=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const $=id=>document.getElementById(id);
+
+/* ---------- saved data ---------- */
+const LS='road-to-san-juan-v1';
+const defaults=()=>({v:1,name:'',raceDate:'2027-03-14',travel:{},equip:{},pick:{},moves:{},logs:{},skip:{},lastEquip:[],dist:false,setup:false});
+let S=defaults(), storageOK=true, view='today', openWeeks={}, sheet=null, draft=null, T=null, resetArmed=false;
+function loadLocal(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&o.v===1)return Object.assign(defaults(),o)}}catch(e){storageOK=false}return null}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));storageOK=true}catch(e){storageOK=false}}
+
+/* ---------- the 12-week plan ---------- */
+const WEEKS=[
+ {phase:'Base',long:75,mid:45,spin:30,aero:15,type:'steady',rounds:2,focus:'Settle into the rhythm: 15 minutes in aero, 5 minutes sitting up.'},
+ {phase:'Base',long:90,mid:50,spin:30,aero:15,type:'steady',rounds:2,focus:'First 90-minute ride. Start eating and drinking on the bike.'},
+ {phase:'Base',long:105,mid:60,spin:35,aero:15,type:'steady',rounds:2,focus:'Longest ride of the first block. Keep the effort conversational.'},
+ {phase:'Recovery',long:75,mid:45,spin:30,aero:15,type:'steady',rounds:2,focus:'Lighter week on purpose. This is when the body catches up.'},
+ {phase:'Build',long:120,mid:60,spin:40,aero:20,type:'brisk',reps:3,on:6,rounds:3,focus:'Two hours in the saddle. Aero blocks move to 20 minutes.'},
+ {phase:'Build',long:140,mid:65,spin:40,aero:20,type:'brisk',reps:4,on:6,rounds:3,focus:'Add a little brisk riding midweek. Smooth, light gears.'},
+ {phase:'Build',long:160,mid:75,spin:40,aero:20,type:'brisk',reps:4,on:8,rounds:3,focus:'Biggest week of the build. Practise race food on the long ride.'},
+ {phase:'Recovery',long:105,mid:50,spin:30,aero:20,type:'steady',rounds:2,focus:'Lighter week before the two peak weeks.'},
+ {phase:'Peak',long:180,mid:75,spin:40,aero:20,type:'race',rounds:3,focus:'Three hours. Ride it exactly the way you plan to race.'},
+ {phase:'Peak',long:195,mid:75,spin:40,aero:20,type:'race',rounds:2,focus:'Dress rehearsal: race clothes, race food, race pacing.'},
+ {phase:'Taper',long:120,mid:50,spin:30,aero:20,type:'steady',rounds:1,focus:'The work is done. Shorter rides keep you fresh.'},
+ {phase:'Race week',race:true,focus:'Stay loose, travel well, check the bike, ride on Sunday.'}
+];
+const MILESTONES=[
+ {w:2,mins:105,name:'Ride 1 h 45'},
+ {w:4,mins:120,name:'Ride 2 hours'},
+ {w:6,mins:160,name:'Ride 2 h 40'},
+ {w:8,mins:180,name:'Ride 3 hours'},
+ {w:9,mins:195,name:'Dress rehearsal: 3 h 15 in race kit'}
+];
+const MUST=new Set(['long','mid','strength','tune','easy','shakeout','race']);
+const ids=w=>WEEKS[w].race?['tune','easy','shakeout','race','mobility']:['long','mid','strength','spin','mobility'];
+const race=()=>parse(S.raceDate);
+const weekStart=w=>addDays(race(),-(7*(12-w))+1);
+const weekOf=d=>Math.floor(diffDays(d,weekStart(0))/7);
+const kOf=(w,id)=>'w'+(w+1)+'-'+id;
+
+function layout(w){
+  const start=weekStart(w), slots=Array(7).fill(null), fixed=S.moves[w];
+  if(fixed){ids(w).forEach(id=>{const i=fixed[id];if(i>=0&&i<7&&slots[i]===null)slots[i]=id});
+    if(ids(w).every(id=>slots.includes(id)))return slots; slots.fill(null)}
+  const idx=wd=>{for(let i=0;i<7;i++)if(addDays(start,i).getDay()===wd)return i};
+  const away=i=>!!S.travel[dkey(addDays(start,i))];
+  const pin=()=>ids(w).forEach(id=>{const l=S.logs[kOf(w,id)];if(!l||slots.includes(id))return;const i=diffDays(parse(l.date),start);if(i>=0&&i<7&&slots[i]===null)slots[i]=id});
+  const place=(id,prefs,homeFirst)=>{
+    if(slots.includes(id))return;
+    const order=prefs.map(idx).concat([0,1,2,3,4,5,6]); let p;
+    if(homeFirst)p=order.find(i=>slots[i]===null&&!away(i));
+    if(p===undefined)p=order.find(i=>slots[i]===null);
+    if(p!==undefined)slots[p]=id;
+  };
+  if(WEEKS[w].race){slots[6]='race';slots[5]='shakeout';pin();place('tune',[2,1,3],true);place('easy',[4,3,5],true);place('mobility',[3,5,1],false)}
+  else{pin();place('long',[6,0,5,1,4,3,2],true);place('mid',[2,3,4,1,5,0,6],true);place('strength',[4,2,3,5,1,0,6],false);place('spin',[3,5,4,1,2,0,6],true);place('mobility',[0,1,5,3,4,2,6],false)}
+  return slots;
+}
+const dateOf=(w,id)=>addDays(weekStart(w),layout(w).indexOf(id));
+
+/* ---------- reading the log ---------- */
+const allLogs=()=>Object.values(S.logs).sort((a,b)=>b.ts-a.ts);
+const rideLogs=()=>allLogs().filter(l=>l.kind==='bike'&&!l.alt);
+const longestRide=()=>rideLogs().reduce((m,l)=>Math.max(m,l.mins),0);
+const baseLong=()=>Math.max(60,longestRide());
+function pain(){
+  const l=allLogs().find(x=>x.kind==='bike'||x.kind==='strength');
+  if(!l||diffDays(today(),parse(l.date))>10)return{level:0};
+  const level=Math.max(l.knee||0,l.elbow||0);
+  const where=(l.knee||0)>=2&&(l.elbow||0)>=2?'knee and elbow':(l.knee||0)>=(l.elbow||0)?'knee':'elbow';
+  return{level,where,log:l};
+}
+
+/* ---------- building rides ---------- */
+const seg=(label,mins,pos,effort,cue)=>({label,mins,pos,effort,cue});
+const TALK={easy:'Easy: you could hold a full conversation.',steady:'Steady: you can talk in sentences, but you notice your breathing.',brisk:'Brisk: a few words at a time. Never all-out.'};
+function buildBlocks(total,aero,up){
+  const wu=10; let cd=total>=120?10:5, rem=total-wu-cd, n=0, full=0;
+  const segs=[seg('Warm-up',wu,'up','easy','Spin lightly, sitting up.')];
+  while(rem>0){
+    if(rem<5){cd+=rem;break}
+    const a=Math.min(aero,rem);segs.push(seg('Aero',a,'aero','steady','Race effort. Light gear, smooth circles.'));rem-=a;n++;if(a===aero)full++;
+    if(rem<=0)break;
+    const u=Math.min(up,rem);segs.push(seg('Sit up',u,'up','easy',n%2?'Sit up, drink, shake out hands and shoulders.':'Sit up, drink, and eat something.'));rem-=u;
+  }
+  segs.push(seg('Cool-down',cd,'up','easy','Easy spin. Let the legs unwind.'));
+  return{segs,lines:['10 min warm-up at Easy, sitting up',full+' × '+aero+' min in aero at Steady, each followed by '+up+' min sitting up at Easy'+(n>full?' (the last block is shorter)':''),cd+' min cool-down at Easy']};
+}
+function buildSteady(total){
+  const rem=total-15,n=Math.floor(rem/10),cd=5+rem-n*10,segs=[seg('Warm-up',10,'up','easy','Spin lightly, sitting up.')];
+  for(let i=0;i<n;i++){segs.push(seg('Aero',8,'aero','steady','Steady effort. Smooth circles.'));segs.push(seg('Sit up',2,'up','easy','Sit up and drink.'))}
+  segs.push(seg('Cool-down',cd,'up','easy','Easy spin.'));
+  return{segs,lines:['10 min warm-up at Easy',n+' × 8 min in aero at Steady, each followed by 2 min sitting up',cd+' min cool-down at Easy']};
+}
+function buildBrisk(total,reps,on){
+  const segs=[seg('Warm-up',10,'up','easy','Spin lightly, sitting up.')];
+  for(let i=0;i<reps;i++){segs.push(seg('Brisk',on,'aero','brisk','Stronger but smooth. Spin a light gear, never grind. Sit up if the knee asks.'));segs.push(seg('Easy',4,'up','easy','Easy spin. Let your breathing settle.'))}
+  const rest=total-15-reps*(on+4);if(rest>0)segs.push(seg('Aero',rest,'aero','steady','Back to race effort.'));
+  segs.push(seg('Cool-down',5,'up','easy','Easy spin.'));
+  const lines=['10 min warm-up at Easy',reps+' × '+on+' min at Brisk, each followed by 4 min at Easy'];if(rest>0)lines.push(rest+' min in aero at Steady');lines.push('5 min cool-down at Easy');
+  return{segs,lines};
+}
+function buildSpin(total){
+  const segs=[seg('Warm-up',5,'up','easy','Easy spin.')];let rem=total-5,a=true;
+  while(rem>0){const m=Math.min(5,rem);segs.push(a?seg('Aero, easy',m,'aero','easy','Practise the position. Relaxed shoulders, easy legs.'):seg('Sit up',m,'up','easy','Easy spin, sitting up.'));rem-=m;a=!a}
+  return{segs,lines:['5 min warm-up','Then swap every 5 min between aero and sitting up, all at Easy']};
+}
+function buildPickups(total,reps,on,off){
+  const segs=[seg('Warm-up',10,'up','easy','Spin lightly.')];
+  for(let i=0;i<reps;i++){segs.push(seg('Brisk',on,'aero','brisk','Quick, light legs. Wake them up, do not tire them.'));segs.push(seg('Easy',off,'up','easy','Easy spin.'))}
+  const rest=total-10-reps*(on+off)-5;if(rest>0)segs.push(seg('Aero',rest,'aero','steady','Race effort.'));
+  segs.push(seg('Cool-down',5,'up','easy','Easy spin.'));
+  return{segs,lines:['10 min warm-up at Easy',reps+' × '+on+' min at Brisk, each followed by '+off+' min at Easy','Finish easy']};
+}
+const easyOnly=m=>({segs:[seg('Easy spin',m,'up','easy','Sitting up the whole way. Stop if the pain builds.')],lines:[m+' min at Easy, sitting up. Leave the aero bars alone today.']});
+
+const STRENGTH=['Glute bridge: 12, pause 2 seconds at the top','Sit to stand from a chair: 10, slow on the way down','Banded side steps: 10 each way, band above the knees','Dead bug: 8 each side, low back flat on the floor','Bird dog: 8 each side','Band row: 12, squeeze the shoulder blades (lighter band if the elbow complains)','Calf raises: 15, one hand on a wall','Standing band press-out: 8 each side, hips square'];
+const MOBILITY=['Walk 15 to 20 minutes at an easy pace','Standing hip-flexor stretch, hand on a chair: 45 seconds each side','Seated figure-4 stretch: 45 seconds each side','Hamstring stretch, heel on a low step: 45 seconds each side','Standing quad stretch, hand on a wall: 30 seconds each side','Calf stretch against a wall: 45 seconds each side','Lying open-book twist: 8 each side','Chin tucks: 10 slow ones, then gentle forearm stretches'];
+
+function workout(w,id){
+  const W=WEEKS[w],k=kOf(w,id),L=S.logs[k],P=L?{level:0}:pain(),d={w,id,k,must:MUST.has(id),notes:[]};
+  const ride=(title,mins,built,why,effort)=>{
+    if(P.level>=3){const m=Math.min(mins,45);built=easyOnly(m);mins=m;effort='easy';d.notes.push({t:'bad',x:'Your '+P.where+' was bad last time, so this is an easy version. If it is still sore, swollen, or hurts when you walk around, rest instead and let the family know.'})}
+    if(P.level===2&&!d.notes.some(n=>n.t==='warn'))d.notes.push({t:'warn',x:'Your '+P.where+' was moderate last time. Sit up as soon as it complains, and cut the ride short if it builds.'});
+    return Object.assign(d,{kind:'bike',title,mins,segs:built.segs,lines:built.lines,why,effort:effort||'steady'});
+  };
+  const aero=()=>{if(P.level===2){d.notes.push({t:'warn',x:'Your '+P.where+' was moderate last time, so the aero blocks are 5 minutes shorter today. Sit up the moment it starts to complain.'});return Math.max(10,W.aero-5)}return W.aero};
+  if(id==='long'){
+    let mins=W.long;
+    if(!L&&w<=weekOf(today())){const cap=round5(baseLong()+30);if(mins>cap){d.notes.push({t:'info',x:'Shortened from '+fmt(W.long)+' to '+fmt(cap)+'. Your longest ride so far is '+fmt(baseLong())+', and this plan never adds more than 30 minutes at a time.'});mins=cap}}
+    if(mins>=90)d.notes.push({t:'info',x:'Fuel: a bottle every hour and something to eat every 30 to 40 minutes.'});
+    return ride(w===9?'Dress rehearsal ride':'Long ride',mins,buildBlocks(mins,aero(),5),w===9?'Wear what you will race in and eat what you will race on. Nothing new on race day.':'This ride is what gets you to 56 miles. If you only do one workout this week, do this one.');
+  }
+  if(id==='mid'){
+    if(W.type==='brisk')return ride('Brisk intervals',W.mid,buildBrisk(W.mid,W.reps,W.on),'Short stronger efforts make race pace feel easier.','brisk');
+    if(W.type==='race')return ride('Race-effort ride',W.mid,buildBlocks(W.mid,aero(),5),'Rehearse race pacing: 20 minutes aero, sit up, repeat.');
+    return ride('Steady ride',W.mid,buildSteady(W.mid),'Keeps your legs turning between long rides.');
+  }
+  if(id==='spin')return ride('Easy spin',W.spin,buildSpin(W.spin),'Extra saddle time with no strain. The elliptical for the same time works too.','easy');
+  if(id==='tune')return ride('Tune-up ride',40,buildPickups(40,4,2,3),'A few short brisk efforts keep the legs sharp without tiring them.','easy');
+  if(id==='easy')return ride('Leg opener',30,buildPickups(30,3,1,4),'Short and easy. Just enough to stay loose.','easy');
+  if(id==='strength'){
+    const r=W.rounds||2;
+    if(P.level>=2)d.notes.push({t:P.level>=3?'bad':'warn',x:'Skip any move that loads your sore '+P.where+' today.'});
+    return Object.assign(d,{kind:'strength',title:'Strength',mins:r===1?15:r===2?25:30,effort:'easy',why:'Strong hips and trunk take load off the knees and keep you steady in aero.',lines:[r+(r===1?' round':' rounds')+' of the list below, resting as needed'],steps:STRENGTH,rule:'Every move stays pain-free. Muscle effort is fine, joint pain is not. Skip push-ups and forearm planks, they load the elbow.'});
+  }
+  if(id==='mobility')return Object.assign(d,{kind:'mobility',title:'Stretch and walk',mins:30,effort:'easy',why:'Loosens the hips, back and neck that tighten up in aero.',lines:[],steps:MOBILITY,rule:'Stretch to a gentle pull, never into pain.'});
+  if(id==='shakeout')return Object.assign(d,{kind:'bike',fixed:true,title:'Shakeout ride in San Juan',mins:25,effort:'easy',why:'Your first ride outdoors since last year. This one is about the bike and the road, not fitness.',lines:[],steps:['Before you roll: squeeze both brakes, spin the wheels, check tyre pressure','Ride 20 to 30 minutes at Easy on a quiet road','Shift through every gear','Practise taking a bottle out and putting it back while riding straight','Ride 2 or 3 short stretches in aero','Then feet up, drink plenty, early night']});
+  return Object.assign(d,{kind:'race',fixed:true,title:'Race day: 56 miles',mins:0,effort:'steady',why:'Ride your own pace. Finishing healthy is the win.',lines:[],steps:['First 30 minutes deliberately easy. Everyone else will go too fast','Then Steady: you can talk in sentences the whole way','Sit up for 2 to 3 minutes every 20 minutes, the same as in training','Drink every 10 to 15 minutes. It will be hot','Eat every 30 to 40 minutes, the same food you trained with','Knee or elbow hurting? Sit up and spin an easier gear. Stop at an aid station if it does not settle','Chest pain, dizziness, or feeling faint: stop and get help']});
+}
+function preWorkout(){
+  const k='pre-'+dkey(today());
+  return{w:-1,id:'pre',k,fixed:true,must:false,notes:[],kind:'bike',title:'Practice ride',mins:45,effort:'steady',why:'Try the pattern the whole plan is built on: aero for 15 minutes, then sit up before the knee complains.',...(()=>{const b=buildBlocks(45,15,5);return{segs:b.segs,lines:b.lines}})()};
+}
+const defFor=(w,id)=>w<0?preWorkout():workout(w,id);
+
+/* ---------- hotel options ---------- */
+const EQUIP=[['bike','Exercise bike'],['elliptical','Elliptical'],['treadmill','Treadmill'],['weights','Dumbbells'],['bands','My bands'],['pool','Pool'],['none','Nothing']];
+function seatify(b){return{segs:b.segs.map(s=>s.pos==='aero'?seg(s.effort==='brisk'?'Brisk':s.effort==='easy'?'Easy':'Steady',s.mins,'seat',s.effort,'Hands on the bars, shoulders relaxed.'):s),lines:b.lines.map(l=>l.replace(/ in aero/g,''))}}
+function hotelOptions(def,eq){
+  const has=x=>eq.includes(x),o=[];
+  if(def.kind==='strength'){
+    if(has('weights'))o.push({id:'db',title:'Dumbbell circuit',mins:25,effort:'easy',steps:['2 rounds, light weights, slow and controlled','Squat to a bench holding one dumbbell: 10','Hip hinge with dumbbells, flat back: 10','One-arm row, hand on a bench: 10 each side (light if the elbow complains)','Step-ups on a low step: 8 each leg','Calf raises: 15','Dead bug: 8 each side']});
+    if(has('bands'))o.push({id:'band',title:'Band circuit',mins:25,effort:'easy',steps:['2 rounds of your usual list'].concat(STRENGTH)});
+    o.push({id:'room',title:'Room circuit, no equipment',mins:20,effort:'easy',steps:['2 rounds','Glute bridge: 12','Sit to stand from a chair: 10','Standing leg lift to the side: 12 each leg','Dead bug: 8 each side','Bird dog: 8 each side','Calf raises: 15']});
+    return o.slice(0,3);
+  }
+  const m=def.mins,isLong=def.id==='long';
+  const base=isLong?buildBlocks(Math.min(m,90),20,5):{segs:def.segs,lines:def.lines};
+  if(has('bike')){
+    const b=seatify(base),d=isLong?Math.min(m,90):m;
+    o.push({id:'bike',bike:true,title:'Hotel bike ride',mins:d,effort:def.effort,segs:b.segs,steps:b.lines.concat(isLong&&m>90?['Capped at 1 h 30. Hotel saddles are not kind for longer, and the home trainer is the place for the long ride.']:[],['Bring your cycling shorts. Set the saddle at hip height before you start.'])});
+    if(isLong&&m>90&&has('elliptical'))o.push({id:'combo',bike:true,title:'Bike, then elliptical',mins:Math.min(m,135),effort:'steady',steps:['Ride the hotel bike for 1 h 30 as in the option above','Then '+(Math.min(m,135)-90)+' min on the elliptical at Steady','Drink a bottle an hour']});
+  }
+  if(has('elliptical')){const d=isLong?Math.min(m,75):Math.min(m,60);o.push({id:'ell',title:'Elliptical session',mins:d,effort:'steady',segs:[seg('Warm-up',5,'seat','easy','Easy strides.'),seg('Steady',d-10,'seat','steady','Smooth strides. Light grip on the handles.'),seg('Cool-down',5,'seat','easy','Ease off.')],steps:['5 min easy','Then '+(d-10)+' min at Steady','5 min easy to finish','Light grip. Let go of the moving handles if the elbow complains.']})}
+  if(has('treadmill')){const d=Math.max(30,Math.min(m,60));o.push({id:'tread',title:'Incline walk',mins:d,effort:'steady',steps:['5 min flat at an easy pace','Then '+(d-10)+' min brisk walking at a 4 to 8% incline, at Steady','5 min flat to finish','Walk, do not run. It is kinder to the knees.']})}
+  if(has('pool'))o.push({id:'pool',title:'Pool session',mins:35,effort:'easy',steps:['30 to 40 min of easy swimming or brisk water walking','Stop any stroke that bothers the elbow']});
+  const walk={id:'walk',title:'Brisk walk outdoors',mins:Math.max(30,Math.min(m,60)),effort:'steady',steps:['Walk at a pace that warms you up, at Steady','Take the stairs or a hill if there is one','Finish with 5 min of easy stretching']};
+  const room={id:'room',title:'Room circuit, no equipment',mins:20,effort:'easy',steps:['2 rounds','Glute bridge: 12','Sit to stand from a chair: 10','Standing leg lift to the side: 12 each leg','Dead bug: 8 each side','Calf raises: 15']};
+  const out=o.slice(0,3);if(out.length<3)out.push(walk);if(out.length<3)out.push(room);
+  return out;
+}
+
+/* ---------- progress maths ---------- */
+function readiness(){
+  const w=Math.max(0,Math.min(11,weekOf(today()))),base=baseLong();let expected=60;
+  for(let i=0;i<w;i++)if(WEEKS[i].long)expected=Math.max(expected,WEEKS[i].long);
+  let left=0;for(let i=w;i<=9;i++)if(!S.logs[kOf(i,'long')])left++;
+  const projected=Math.min(195,base+30*left),gap=expected-base;
+  return{base,expected,projected,gap,status:gap<=15?'on':gap<=45?'near':'behind'};
+}
+function nextMilestone(){const lg=longestRide();return MILESTONES.find(m=>lg<m.mins)}
+function weekTally(w){const m=ids(w).filter(id=>MUST.has(id));return{total:m.length,done:m.filter(id=>S.logs[kOf(w,id)]).length}}
+
+/* ---------- views ---------- */
+const ICON_PLANE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>';
+const PAINW=['None','Mild','Moderate','Bad'],FEELW=['Easy','About right','Hard','Too hard'];
+const posName={aero:'Aero',up:'Sitting up',seat:'Seated'};
+function segBar(segs){const kinds=[...new Set(segs.map(s=>s.pos))];
+  return'<div class="bar" aria-hidden="true">'+segs.map(s=>'<i class="p-'+s.pos+'" style="flex:'+s.mins+'"></i>').join('')+'</div><div class="legend">'+kinds.map(p=>'<span class="l-'+p+'">'+posName[p]+'</span>').join('')+'</div>';}
+function lastTime(def){
+  const l=allLogs().find(x=>x.k!==def.k&&x.id===def.id);if(!l)return'';
+  return'<p class="small muted">Last time ('+dShort(parse(l.date))+'): '+fmt(l.mins)+', felt '+FEELW[l.feel||0].toLowerCase()+', knee '+PAINW[l.knee||0].toLowerCase()+', elbow '+PAINW[l.elbow||0].toLowerCase()+'.</p>';
+}
+function logSummary(l){return'<div class="note good"><b>Done: '+fmt(l.mins)+'</b>'+(l.miles?' · '+l.miles+' mi':'')+(l.hotel?' · '+esc(l.hotel):'')+'<br><span class="small">Felt '+FEELW[l.feel||0].toLowerCase()+' · Knee '+PAINW[l.knee||0].toLowerCase()+' · Elbow '+PAINW[l.elbow||0].toLowerCase()+(l.note?'<br>'+esc(l.note):'')+'</span></div>'}
+
+function card(def,opts){
+  opts=opts||{};const L=S.logs[def.k],skipped=S.skip[def.k],date=def.w<0?today():dateOf(def.w,def.id),dk=dkey(date);
+  const away=def.w>=0&&!def.fixed&&!!S.travel[dk]&&(def.kind==='bike'||def.kind==='strength');
+  let h='<section class="card'+(opts.today?' today':'')+(L?' done':'')+'">';
+  h+='<div class="row between"><div class="eyebrow">'+(opts.today?'Today · '+dShort(date):dLong(date))+'</div><div class="row">'+(away?'<span class="badge away">Away</span>':'')+'<span class="badge '+(def.must?'must">Must-do':'bonus">Bonus')+'</span></div></div>';
+  h+='<h2 class="w-title">'+esc(def.title)+'</h2>';
+  if(def.mins&&!away)h+='<div class="big">'+fmt(def.mins)+'</div>';
+  h+='<p class="muted" style="margin:0">'+esc(def.why)+'</p>';
+  def.notes.forEach(n=>{h+='<div class="note '+(n.t==='info'?'':n.t)+'">'+esc(n.x)+'</div>'});
+  if(L)h+=logSummary(L);
+  else if(skipped)h+='<div class="note">Skipped.</div>';
+  if(!L&&!skipped){
+    if(away){
+      const eq=S.equip[dk]||S.lastEquip||[],optsH=hotelOptions(def,eq),pick=optsH.find(o=>o.id===S.pick[dk])||optsH[0];
+      h+='<div class="lab">What does the hotel have?</div><div class="chips">'+EQUIP.map(e=>'<button class="chip" data-a="equip" data-d="'+dk+'" data-e="'+e[0]+'" aria-pressed="'+eq.includes(e[0])+'">'+e[1]+'</button>').join('')+'</div>';
+      h+='<div class="lab">Pick one</div>'+optsH.map(o=>'<button class="opt" data-a="pick" data-d="'+dk+'" data-o="'+o.id+'" aria-pressed="'+(o===pick)+'"><div class="row between"><h3>'+esc(o.title)+'</h3><b>'+fmt(o.mins)+'</b></div>'+(o===pick?(o.segs?segBar(o.segs):'')+'<ul class="steps">'+o.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')+'</button>').join('');
+      h+='<div class="effort"><b>'+pick.effort+'</b><br>'+TALK[pick.effort]+'</div>';
+      h+='<div class="btns">'+(pick.segs?'<button class="btn primary" data-a="timer" data-w="'+def.w+'" data-id="'+def.id+'" data-o="'+pick.id+'">Start timer</button>':'')+'<button class="btn'+(pick.segs?'':' primary')+'" data-a="log" data-w="'+def.w+'" data-id="'+def.id+'" data-o="'+pick.id+'">Log it as done</button></div>';
+    }else{
+      if(def.kind!=='race')h+='<div class="effort"><b>'+def.effort+'</b><br>'+TALK[def.effort]+'</div>';
+      if(def.segs)h+=segBar(def.segs);
+      if(def.lines.length)h+='<ol class="steps">'+def.lines.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>';
+      if(def.steps)h+='<ul class="steps">'+def.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+      if(def.rule)h+='<div class="note">'+esc(def.rule)+'</div>';
+      h+=lastTime(def);
+      h+='<div class="btns">'+(def.segs?'<button class="btn primary" data-a="timer" data-w="'+def.w+'" data-id="'+def.id+'">Start timer</button>':'')+'<button class="btn'+(def.segs?'':' primary')+'" data-a="log" data-w="'+def.w+'" data-id="'+def.id+'">Log it as done</button></div>';
+    }
+  }
+  if(def.w>=0){
+    h+='<div class="btns">';
+    if(L)h+='<button class="btn" data-a="log" data-w="'+def.w+'" data-id="'+def.id+'">Edit log</button>';
+    if(skipped)h+='<button class="btn" data-a="unskip" data-k="'+def.k+'">Undo skip</button>';
+    if(!def.fixed&&!L){
+      if(def.kind!=='mobility')h+='<button class="btn'+(S.travel[dk]?' on':'')+'" data-a="travel" data-d="'+dk+'">'+(S.travel[dk]?'Away this day':'I am away this day')+'</button>';
+      h+='<button class="btn" data-a="move" data-w="'+def.w+'" data-id="'+def.id+'">Move</button>';
+      if(!skipped)h+='<button class="btn ghost" data-a="skip" data-k="'+def.k+'">Skip</button>';
+    }
+    h+='</div>';
+  }
+  return h+'</section>';
+}
+
+function weekStrip(w){
+  const lay=layout(w),start=weekStart(w),t=dkey(today());
+  return'<div class="strip">'+lay.map((id,i)=>{const d=addDays(start,i),k=id&&kOf(w,id),done=k&&S.logs[k],sk=k&&S.skip[k];
+    const cls=!id?'':done?'d':sk?'s':MUST.has(id)?'m':'b',mark=!id?'':done?'✓':sk?'–':id==='race'?'R':id==='long'?'L':'';
+    return'<button class="dot'+(dkey(d)===t?' is-today':'')+'" '+(id?'data-a="open" data-w="'+w+'" data-id="'+id+'"':'disabled')+' aria-label="'+dShort(d)+(id?': '+esc(workout(w,id).title):': rest')+'">'+dDay(d)+'<b class="'+cls+'">'+mark+'</b>'+(S.travel[dkey(d)]?'<span aria-hidden="true">away</span>':'')+'</button>'}).join('')+'</div>';
+}
+function goalCard(){
+  const r=readiness(),m=nextMilestone(),lg=longestRide();let h='<section class="card"><div class="eyebrow">Next goal</div>';
+  if(m){const due=addDays(weekStart(m.w),6);h+='<div class="row between"><h3 style="font-size:28px">'+m.name+'</h3><span class="muted">by '+dShort(due)+'</span></div><div class="meter"><i style="width:'+Math.min(100,Math.round(lg/m.mins*100))+'%"></i></div><p class="small muted" style="margin:0">Longest ride so far: '+(lg?fmt(lg):'none logged yet')+'. Race-ready is one 3 h 15 ride on the trainer.</p>'}
+  else h+='<h3 style="font-size:28px">All training goals met</h3><p class="small muted" style="margin:0">Longest ride: '+fmt(lg)+'. Now stay fresh for race day.</p>';
+  if(weekOf(today())>0&&m)h+='<div class="note '+(r.status==='on'?'good':r.status==='near'?'warn':'bad')+'">'+(r.status==='on'?'On track.':r.status==='near'?'A little behind. The next long ride closes the gap.':'Behind the plan. Long rides come first from here. Adding 30 minutes a week gets you to '+fmt(r.projected)+' before the taper.')+'</div>';
+  return h+'</section>';
+}
+
+function viewToday(){
+  const t=today(),w=weekOf(t);let h='';
+  if(!S.setup)h+='<section class="card"><div class="eyebrow">Welcome</div><h2 style="font-size:30px">Twelve weeks to 56 miles</h2><p style="margin:0">Each day this screen shows one thing to do. Yellow sessions are the must-do ones, the rest are a bonus.</p><div class="field"><label for="name-in">Your first name</label><input id="name-in" autocomplete="given-name" value="'+esc(S.name)+'"></div><div class="btns"><button class="btn primary" data-a="setup">Start</button></div></section>';
+  if(w<0){
+    const def=preWorkout(),start=weekStart(0);
+    h+='<section class="card"><div class="eyebrow">Before the plan</div><h2 style="font-size:30px">Week 1 starts '+dLong(start)+'</h2><p style="margin:0">Until then, one or two relaxed rides are plenty. The practice ride below teaches the pattern used all the way to race day.</p></section>';
+    h+=card(def,{today:true})+goalCard();
+  }else if(w>11){
+    h+='<section class="card today"><div class="eyebrow">Race day has passed</div><h2 class="w-title">Well ridden'+(S.name?', '+esc(S.name):'')+'</h2><p style="margin:0">Your full log is under Progress. To plan for another race, change the race date in the Guide.</p></section>';
+  }else{
+    const idx=diffDays(t,weekStart(w)),lay=layout(w),id=lay[idx],P=pain(),tal=weekTally(w);
+    if(id)h+=card(workout(w,id),{today:true});
+    else h+='<section class="card today"><div class="eyebrow">Today · '+dShort(t)+'</div><h2 class="w-title">Rest day</h2><p style="margin:0">Nothing planned. Rest is part of the training. A walk is fine.</p>'+(P.level>=2?'<div class="note warn">Your '+P.where+' was sore after the last session. Give it today.</div>':'')+'</section>';
+    const rest=ids(w).filter(x=>x!==id&&!S.logs[kOf(w,x)]&&!S.skip[kOf(w,x)]&&x!=='race'&&x!=='shakeout').sort((a,b)=>MUST.has(b)-MUST.has(a));
+    h+='<section class="card"><div class="row between"><div class="eyebrow">Week '+(w+1)+' of 12 · '+WEEKS[w].phase+'</div><span class="badge '+(tal.done===tal.total?'ok':'must')+'">'+tal.done+' of '+tal.total+' must-do</span></div><p style="margin:0">'+WEEKS[w].focus+'</p>'+weekStrip(w);
+    if(rest.length)h+='<div class="lab">Still to do this week</div><div class="list">'+rest.map(x=>{const d=workout(w,x),dt=dateOf(w,x);return'<div class="li"><div class="grow"><button class="link" data-a="open" data-w="'+w+'" data-id="'+x+'"><span class="li-t">'+esc(d.title)+' · '+fmt(d.mins)+'</span><br><span class="small muted">'+(MUST.has(x)?'Must-do':'Bonus')+' · planned '+dShort(dt)+(dt<t?' (missed)':'')+'</span></button></div><button class="btn" style="flex:none" data-a="dotoday" data-w="'+w+'" data-id="'+x+'">Do it today</button></div>'}).join('')+'</div>';
+    h+='</section>'+goalCard();
+  }
+  return h;
+}
+
+function viewPlan(){
+  const cw=weekOf(today());
+  let h='<section class="card"><div class="eyebrow">The whole plan</div><p style="margin:0">Tap the plane on any day you will be away. The week rearranges itself so the rides land on days at home, and away days get a hotel workout.</p></section>';
+  WEEKS.forEach((W,w)=>{
+    const start=weekStart(w),open=openWeeks[w]!==undefined?openWeeks[w]:(w===Math.max(0,Math.min(11,cw))),tal=weekTally(w),lay=layout(w);
+    h+='<section class="wk'+(w===cw?' cur':'')+'"><button class="wk-h" data-a="wk" data-w="'+w+'" aria-expanded="'+open+'"><span class="bib">'+(w+1)+'</span><span style="flex:1"><b>'+W.phase+'</b> · '+(W.race?'Race: 56 miles':'long ride '+fmt(W.long))+'<br><span class="small muted">'+dShort(start)+' to '+dShort(addDays(start,6))+'</span></span><span class="badge '+(tal.done===tal.total?'ok':'phase')+'">'+tal.done+'/'+tal.total+'</span></button>';
+    if(open){h+='<div class="wk-b"><p class="small muted" style="margin:0 0 4px">'+W.focus+'</p><div class="list">';
+      lay.forEach((id,i)=>{const d=addDays(start,i),dk=dkey(d),def=id&&workout(w,id),done=id&&S.logs[def.k],sk=id&&S.skip[def.k];
+        h+='<div class="li"><div style="width:58px;flex:none"><b>'+dDay(d)+'</b><br><span class="small muted">'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</span></div><div class="grow">'+(id?'<button class="link" data-a="open" data-w="'+w+'" data-id="'+id+'"><span class="li-t">'+esc(def.title)+(def.mins?' · '+fmt(def.mins):'')+'</span><br><span class="row" style="margin-top:3px">'+(done?'<span class="badge ok">Done '+fmt(done.mins)+'</span>':sk?'<span class="badge bonus">Skipped</span>':'<span class="badge '+(def.must?'must">Must-do':'bonus">Bonus')+'</span>')+'</span></button>':'<span class="muted">Rest</span>')+'</div><button class="plane" data-a="travel" data-d="'+dk+'" aria-pressed="'+!!S.travel[dk]+'" aria-label="Away on '+dShort(d)+'">'+ICON_PLANE+'</button></div>'});
+      h+='</div>'+(S.moves[w]?'<div class="btns" style="margin-top:8px"><button class="btn" data-a="auto" data-w="'+w+'">Put this week back to automatic</button></div>':'')+'</div>'}
+    h+='</section>';
+  });
+  return h;
+}
+
+function chart(){
+  const X0=36,Wd=320,H=170,top=10,bw=Wd/12,max=210,y=v=>top+H-(v/max)*H,cw=weekOf(today());
+  let s='<svg class="chart" viewBox="0 0 364 212" role="img" aria-label="Long ride each week: planned and done">';
+  [60,120,180].forEach(v=>{s+='<line class="grid" x1="'+X0+'" x2="'+(X0+Wd)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(X0-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v/60+' h</text>'});
+  WEEKS.forEach((W,i)=>{const x=X0+i*bw+3,l=S.logs[kOf(i,'long')];
+    if(W.long)s+='<rect class="plan" x="'+x+'" y="'+y(W.long)+'" width="'+(bw-6)+'" height="'+(y(0)-y(W.long))+'" rx="3"/>';
+    if(l&&!l.alt)s+='<rect class="did" x="'+(x+4)+'" y="'+y(Math.min(l.mins,max))+'" width="'+(bw-14)+'" height="'+(y(0)-y(Math.min(l.mins,max)))+'" rx="2"/>';
+    s+='<text'+(i===cw?' class="cur"':'')+' x="'+(x+(bw-6)/2)+'" y="'+(top+H+16)+'" text-anchor="middle">'+(W.race?'Race':i+1)+'</text>'});
+  return s+'<text x="'+X0+'" y="208">Week</text></svg><div class="legend"><span>Done</span><span class="l-plan">Planned</span></div>';
+}
+function viewProgress(){
+  const lg=longestRide(),r=readiness(),logs=allLogs(),cw=Math.max(0,Math.min(11,weekOf(today())));
+  let mt=0,md=0;for(let i=0;i<=cw&&weekOf(today())>=0;i++){const t=weekTally(i);mt+=t.total;md+=t.done}
+  const hours=logs.reduce((a,l)=>a+l.mins,0);
+  let h='<section class="card"><div class="eyebrow">Where you stand</div><div class="tiles"><div class="tile"><div class="n">'+(lg?fmt(lg):'0')+'</div><div class="small muted">Longest ride. Goal: 3 h 15</div></div><div class="tile"><div class="n">'+md+'<small style="font-size:22px"> / '+mt+'</small></div><div class="small muted">Must-do sessions done</div></div><div class="tile"><div class="n">'+fmt(hours)+'</div><div class="small muted">Total training logged</div></div><div class="tile"><div class="n">'+Math.max(0,diffDays(race(),today()))+'</div><div class="small muted">Days to race day</div></div></div>';
+  h+='<div class="note '+(r.status==='on'?'good':r.status==='near'?'warn':'bad')+'">'+(weekOf(today())<1?'The plan expects a 1 h 15 ride in week 1. You can already ride an hour, so you start on track.':r.status==='on'?'On track. The plan expected '+fmt(r.expected)+' by now and your longest ride is '+fmt(r.base)+'.':'The plan expected '+fmt(r.expected)+' by now and your longest ride is '+fmt(r.base)+'. Adding 30 minutes a week gets you to '+fmt(r.projected)+' before the taper.'+(r.projected<150?' That is short for 56 miles. Talk it over with your family before race week.':''))+'</div></section>';
+  h+='<section class="card"><div class="eyebrow">Goals along the way</div><div>';
+  const nm=nextMilestone();
+  MILESTONES.forEach(m=>{const hit=rideLogs().filter(l=>l.mins>=m.mins).sort((a,b)=>a.ts-b.ts)[0],due=addDays(weekStart(m.w),6);
+    h+='<div class="ms'+(hit?' hit':m===nm?' next':'')+'"><span class="mk">'+(hit?'✓':m.w+1)+'</span><div><b>'+m.name+'</b><br><span class="small muted">'+(hit?'Reached '+dShort(parse(hit.date)):'End of week '+(m.w+1)+' · '+dShort(due))+'</span></div></div>'});
+  const rl=S.logs[kOf(11,'race')];
+  h+='<div class="ms'+(rl?' hit':'')+'"><span class="mk">'+(rl?'✓':'R')+'</span><div><b>Race day: 56 miles in San Juan</b><br><span class="small muted">'+dLong(race())+'</span></div></div></div></section>';
+  h+='<section class="card"><div class="eyebrow">Long ride, week by week</div>'+chart()+'</section>';
+  if(S.dist){const dl=rideLogs().filter(l=>l.miles>0),far=dl.reduce((m,l)=>Math.max(m,l.miles),0),best=dl.filter(l=>l.mins>=60).sort((a,b)=>b.ts-a.ts)[0];
+    h+='<section class="card"><div class="eyebrow">Distance</div><div class="row between"><b>Farthest ride</b><span>'+(far?far+' of 56 mi':'No miles logged yet')+'</span></div><div class="meter"><i style="width:'+Math.min(100,far/56*100)+'%"></i></div>'+(best?'<p class="small muted" style="margin:0">Your last ride of an hour or more averaged '+(best.miles/(best.mins/60)).toFixed(1)+' mph. At that speed 56 miles takes about '+fmt(56/(best.miles/(best.mins/60))*60)+'. Trainer speed is an estimate, the road will differ.</p>':'')+'</section>'}
+  h+='<section class="card"><div class="eyebrow">What the race needs</div><table><tr><th>Average speed</th><th>56 miles takes</th></tr><tr><td>13 mph</td><td>4 h 18</td></tr><tr><td>14 mph</td><td>4 h 00</td></tr><tr><td>15 mph</td><td>3 h 44</td></tr><tr><td>16 mph</td><td>3 h 30</td></tr></table><p class="small muted" style="margin:0">The bike course has closed 5 to 5½ hours after the swim start in past years, and your swimmer’s time counts. Check this year’s athlete guide.</p></section>';
+  h+='<section class="card"><div class="row between"><div class="eyebrow">Past workouts</div><span class="muted small">'+logs.length+' logged</span></div>';
+  if(!logs.length)h+='<p class="muted" style="margin:0">Nothing logged yet. Every session you log shows up here, newest first, with how it felt and how the knee and elbow were.</p>';
+  else h+='<div class="list">'+logs.map(l=>'<div class="li"><div class="grow"><span class="li-t">'+esc(l.title)+' · '+fmt(l.mins)+(l.miles?' · '+l.miles+' mi':'')+'</span><br><span class="small muted">'+dShort(parse(l.date))+(l.w>=0?' · week '+(l.w+1):'')+(l.hotel?' · away: '+esc(l.hotel):'')+'<br>Felt '+FEELW[l.feel||0].toLowerCase()+' · Knee '+PAINW[l.knee||0].toLowerCase()+' · Elbow '+PAINW[l.elbow||0].toLowerCase()+(l.note?'<br>'+esc(l.note):'')+'</span></div>'+(l.w>=0?'<button class="btn" style="flex:none" data-a="log" data-w="'+l.w+'" data-id="'+l.id+'">Edit</button>':'')+'</div>').join('')+'</div>';
+  h+='<div class="btns"><button class="btn" data-a="summary">Copy a summary to text to family</button></div></section>';
+  return h;
+}
+
+function viewGuide(){
+  const D=(t,b,open)=>'<details'+(open?' open':'')+'><summary>'+t+'</summary><div>'+b+'</div></details>';
+  let h='';
+  if(!storageOK)h+='<div class="note bad">This browser is not saving your log. Open the app in Safari, not a private tab, and keep a backup code (bottom of this page).</div>';
+  h+=D('How hard to ride','<p>No gadgets needed. Use the talk test.</p><ul><li><b>Easy:</b> you could hold a full conversation.</li><li><b>Steady:</b> you can talk in sentences, but you notice your breathing. This is race effort, and most of the plan.</li><li><b>Brisk:</b> a few words at a time. Short blocks only, never all-out.</li></ul><p>If a ride marked Easy or Steady feels hard, slow down. The plan works at conversational effort.</p>',true);
+  h+=D('Aero position and your knee','<ul><li>Ride aero in blocks and sit up <b>before</b> the knee complains: 15 minutes at first, 20 later, with 5 minutes sitting up in between.</li><li>Use the same pattern on race day. Sitting up for a few minutes costs very little time.</li><li>Spin a light gear with quick legs. Pushing a big gear slowly is hard on the knees.</li><li>A knee that aches in aero is often a saddle that sits too low or too far forward. A bike shop fit check is worth doing before the rides get long.</li><li>Keep elbows soft on the pads and a loose grip. If the elbow aches, sit up with hands on the tops.</li></ul>');
+  h+=D('Pain and safety rules','<ul><li><b>None or mild:</b> carry on.</li><li><b>Moderate:</b> finish easy and sitting up. The app shortens the aero blocks next time.</li><li><b>Bad, or it changes how you pedal:</b> stop the session. Rest two days. If it is still sore, swollen, or hurts when you walk, keep resting and let the family know before you ride again.</li><li><b>Stop at once and get help</b> for chest pain or pressure, unusual shortness of breath, dizziness, feeling faint, or a racing or irregular heartbeat.</li><li>Missing a session is fine. Never make it up by doubling the next one.</li></ul><p class="small muted">This plan is general guidance, not medical advice.</p>');
+  h+=D('Eating and drinking','<ul><li>Rides under 75 minutes: water is enough.</li><li>Longer rides: about one bottle an hour, and 30 to 60 grams of carbohydrate an hour. That is a banana, a bar or a gel every 30 to 40 minutes.</li><li>Use a drink with electrolytes on the long rides. San Juan will be hot and humid.</li><li>Practise with the food and drink you will use on race day. Nothing new on race day.</li><li>Indoors, run a fan and put a towel on the bars.</li></ul>');
+  h+=D('Getting ready for heat and the road','<ul><li>The race will be about 83°F and humid, straight out of winter. From week 9, on one easy ride a week, turn the fan down for the last 15 to 20 minutes and drink more. Stop if you feel dizzy, chilled or unwell.</li><li>Arrive at least two days early if you can.</li><li>Race day will be your first long ride outdoors since last year. The Saturday shakeout ride covers brakes, gears and bottles.</li><li>Ride on the right, hold a straight line, and look behind before moving out.</li><li>The longest training ride is 3 h 15. With no coasting on a trainer, that is close to four hours of road riding.</li></ul>');
+  h+=D('Away from home','<ul><li>Mark away days with the plane on the Plan screen. Rides move to days at home when they can.</li><li>On an away day, tap what the hotel has and pick one of the options.</li><li>Pack your bands, cycling shorts and a water bottle. They weigh nothing.</li><li>A hotel bike caps the long ride at 1 h 30. If a whole week is away, do that and move on. Do not double up the following week.</li></ul>');
+  h+=D('Race week checklist','<ul><li>Bike serviced: tyres, brakes, chain, shifting.</li><li>Helmet, shoes, shorts, sunglasses, sunscreen.</li><li>Two bottles and your own race food.</li><li>Read the athlete guide: start time, relay hand-off, cut-off times.</li><li>Saturday: shakeout ride, then feet up.</li><li>Sunday: start easy, sit up every 20 minutes, drink early and often.</li></ul>');
+  h+='<section class="card"><div class="eyebrow">Settings</div><div class="field"><label for="set-name">First name</label><input id="set-name" autocomplete="given-name" value="'+esc(S.name)+'"></div><div class="field"><label for="set-race">Race date</label><input id="set-race" type="date" value="'+esc(S.raceDate)+'"><span class="small muted">Listed for Sunday, March 14, 2027. Confirm on the race website. The 12 weeks count back from this date.</span></div><div class="btns"><button class="btn" data-a="saveset">Save settings</button></div><div class="btns"><button class="btn'+(S.dist?' on':'')+'" data-a="dist">'+(S.dist?'Logging miles: on':'My trainer shows distance: log miles too')+'</button></div></section>';
+  h+='<section class="card"><div class="eyebrow">Put it on your home screen</div><p style="margin:0">In Safari, tap the Share button, then “Add to Home Screen”. It then opens like any other app.</p></section>';
+  h+='<section class="card"><div class="eyebrow">Backup</div><p style="margin:0">Your log lives on this phone only. Copy a backup code now and then and text it to yourself. Paste it below to restore, or to move to a new phone.</p><div class="btns"><button class="btn" data-a="backup">Copy backup code</button></div><div class="field"><label for="restore-in">Restore from a backup code</label><textarea id="restore-in" rows="3" autocomplete="off"></textarea></div><div class="btns"><button class="btn" data-a="restore">Restore</button><button class="btn danger" data-a="reset">'+(resetArmed?'Tap again to erase everything':'Erase everything')+'</button></div></section>';
+  return h;
+}
+
+/* ---------- sheets ---------- */
+function renderSheet(){
+  const el=$('sheet');if(!sheet){$('scrim').classList.remove('open');el.innerHTML='';return}
+  let h='';const head=t=>'<div class="sheet-h"><h2 style="font-size:30px">'+t+'</h2><button class="x" data-a="close" aria-label="Close">×</button></div>';
+  if(sheet.type==='workout')h=head('Week '+(sheet.w+1))+card(workout(sheet.w,sheet.id));
+  else if(sheet.type==='move'){const lay=layout(sheet.w),start=weekStart(sheet.w),def=workout(sheet.w,sheet.id);
+    h=head('Move: '+esc(def.title))+'<p style="margin:0">Pick a day. If something is already there, the two swap.</p><div class="list">'+lay.map((id,i)=>{const d=addDays(start,i),lock=id==='race'||id==='shakeout'||id===sheet.id;return'<div class="li"><div class="grow"><b>'+dShort(d)+'</b>'+(S.travel[dkey(d)]?' · away':'')+'<br><span class="small muted">'+(id?esc(workout(sheet.w,id).title):'Rest')+'</span></div><button class="btn" style="flex:none" '+(lock?'disabled':'data-a="moveto" data-i="'+i+'"')+'>'+(id===sheet.id?'Here now':lock?'Fixed':'Move here')+'</button></div>'}).join('')+'</div>'}
+  else if(sheet.type==='log'){const d=draft,ch=(name,words)=>'<div class="chips">'+words.map((x,i)=>'<button class="chip" data-a="dr" data-f="'+name+'" data-n="'+i+'" aria-pressed="'+(d[name]===i)+'">'+x+'</button>').join('')+'</div>';
+    h=head('Log: '+esc(d.title))+'<div class="field"><label for="log-mins">Minutes you did</label><div class="stepper"><button data-a="step" data-n="-5" aria-label="5 minutes less">−</button><input id="log-mins" inputmode="numeric" value="'+d.mins+'"><button data-a="step" data-n="5" aria-label="5 minutes more">+</button></div></div>'
+    +(S.dist&&d.kind==='bike'?'<div class="field"><label for="log-miles">Miles, if your trainer shows them</label><input id="log-miles" inputmode="decimal" value="'+esc(d.miles||'')+'"></div>':'')
+    +'<div class="lab">How did it feel?</div>'+ch('feel',FEELW)+'<div class="lab">Knee</div>'+ch('knee',PAINW)+'<div class="lab">Elbow</div>'+ch('elbow',PAINW)
+    +'<div class="field"><label for="log-note">Anything else worth remembering?</label><textarea id="log-note" rows="2">'+esc(d.note)+'</textarea></div><div class="btns"><button class="btn primary" data-a="savelog">Save</button>'+(S.logs[d.k]?'<button class="btn danger" data-a="dellog">Delete this log</button>':'')+'</div>'}
+  else if(sheet.type==='msg')h=head(esc(sheet.title))+sheet.body+'<div class="btns"><button class="btn primary" data-a="close">OK</button></div>';
+  else if(sheet.type==='copy')h=head(esc(sheet.title))+'<p style="margin:0">Copying was blocked here. Press and hold the text below, choose Select All, then Copy.</p><div class="field"><textarea id="copy-out" rows="6" readonly>'+esc(sheet.text)+'</textarea></div>';
+  el.innerHTML=h;$('scrim').classList.add('open');
+}
+function openLog(w,id,optId,mins){
+  const def=defFor(w,id),L=S.logs[def.k];let opt=null;
+  if(w>=0&&optId){const dk=dkey(dateOf(w,id));opt=hotelOptions(def,S.equip[dk]||S.lastEquip||[]).find(o=>o.id===optId)}
+  draft=L?Object.assign({},L):{k:def.k,w,id,title:def.title,kind:def.kind,planned:def.mins,mins:mins||(opt?opt.mins:def.mins)||60,feel:1,knee:0,elbow:0,note:'',miles:'',hotel:opt?opt.title:'',alt:!!(opt&&def.kind==='bike'&&!opt.bike),date:dkey(today())};
+  if(id==='race'&&!L)draft.mins=mins||225;
+  sheet={type:'log'};renderSheet();
+}
+function readDraft(){const m=$('log-mins'),n=$('log-note'),mi=$('log-miles');if(m)draft.mins=Math.max(1,Math.min(600,parseInt(m.value,10)||draft.mins));if(n)draft.note=n.value.slice(0,400);if(mi){const v=parseFloat(mi.value);draft.miles=v>0&&v<200?Math.round(v*10)/10:''}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('open');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('open'),2600)}
+function copyText(text,title){const fail=()=>{sheet={type:'copy',title,text};renderSheet()};try{navigator.clipboard.writeText(text).then(()=>toast('Copied'),fail)}catch(e){fail()}}
+function summaryText(){
+  const w=weekOf(today()),lg=longestRide(),P=pain(),r=readiness();let s='Road to San Juan'+(S.name?' · '+S.name:'')+'\n';
+  if(w>=0&&w<=11){const t=weekTally(w);s+='Week '+(w+1)+' of 12 ('+WEEKS[w].phase+'): '+t.done+' of '+t.total+' must-do sessions done\n'}
+  s+='Longest ride so far: '+(lg?fmt(lg):'none logged')+' (goal 3 h 15)\n';
+  if(w>0)s+=(r.status==='on'?'On track':'Behind plan: expected '+fmt(r.expected))+'\n';
+  if(P.log)s+='Last session: '+P.log.title+', '+fmt(P.log.mins)+', knee '+PAINW[P.log.knee||0].toLowerCase()+', elbow '+PAINW[P.log.elbow||0].toLowerCase()+'\n';
+  return s+Math.max(0,diffDays(race(),today()))+' days to race day';
+}
+
+/* ---------- ride timer ---------- */
+let actx=null,wake=null,tickId=null;
+function beep(n){try{if(!actx)return;for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.35;o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.start(t);o.stop(t+.3)}}catch(e){}}
+async function keepAwake(){try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function startTimer(w,id,optId){
+  const def=defFor(w,id);let segs=def.segs,title=def.title;
+  if(optId&&w>=0){const dk=dkey(dateOf(w,id)),o=hotelOptions(def,S.equip[dk]||S.lastEquip||[]).find(x=>x.id===optId);if(o&&o.segs){segs=o.segs;title=o.title}}
+  if(!segs)return;
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  keepAwake();
+  T={w,id,optId,title,segs,total:segs.reduce((a,s)=>a+s.mins,0)*60000,el:0,last:Date.now(),run:true,i:0,fin:false};
+  sheet=null;renderSheet();
+  $('timer').innerHTML='<div class="row between"><div><div class="eyebrow" id="t-title"></div><div class="small muted" id="t-step"></div></div><button class="x" data-a="tclose" aria-label="Close timer">×</button></div><div class="t-pos" id="t-pos"></div><div class="t-mid"><div class="t-clock" id="t-clock"></div><div id="t-cue" style="font-size:20px"></div><div class="muted" id="t-next"></div></div><div class="meter"><i id="t-bar"></i></div><div class="row between small muted"><span id="t-el"></span><span id="t-left"></span></div><div class="btns"><button class="btn" data-a="tpause" id="t-pause">Pause</button><button class="btn" data-a="tskip">Next step</button><button class="btn primary" data-a="tdone">Finish and log</button></div><p class="small muted" style="margin:0;text-align:center">Beeps at each change if your ringer is on.</p>';
+  $('timer').classList.add('open');beep(1);clearInterval(tickId);tickId=setInterval(tick,250);tick();
+}
+const clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
+function tick(){
+  if(!T)return;const now=Date.now();if(T.run){T.el+=now-T.last}T.last=now;
+  if(T.el>=T.total){T.el=T.total;if(!T.fin){T.fin=true;T.run=false;beep(3)}}
+  let acc=0,i=0;for(;i<T.segs.length;i++){const e=acc+T.segs[i].mins*60000;if(T.el<e)break;acc=e}
+  if(i>=T.segs.length)i=T.segs.length-1;
+  if(i!==T.i&&!T.fin){T.i=i;beep(2)}
+  const s=T.segs[i],end=T.segs.slice(0,i+1).reduce((a,x)=>a+x.mins,0)*60000,nx=T.segs[i+1];
+  $('t-title').textContent=T.title;$('t-step').textContent='Step '+(i+1)+' of '+T.segs.length;
+  const p=$('t-pos');p.className='t-pos '+(T.fin?'fin':s.pos);p.textContent=T.fin?'Done':s.label;
+  $('t-clock').textContent=T.fin?'0:00':clock(end-T.el);
+  $('t-cue').textContent=T.fin?'Well done. Tap Finish and log.':s.cue+' '+TALK[s.effort];
+  $('t-next').textContent=T.fin?'':nx?'Next: '+nx.label+' · '+nx.mins+' min':'Last step';
+  $('t-bar').style.width=(T.el/T.total*100)+'%';
+  $('t-el').textContent='Ridden '+fmt(Math.floor(T.el/60000));$('t-left').textContent=fmt(Math.ceil((T.total-T.el)/60000))+' to go';
+  $('t-pause').textContent=T.run?'Pause':'Resume';
+}
+function stopTimer(){clearInterval(tickId);$('timer').classList.remove('open');try{wake&&wake.release()}catch(e){}wake=null;T=null}
+document.addEventListener('visibilitychange',()=>{if(T&&document.visibilityState==='visible'){keepAwake();tick()}});
+
+/* ---------- actions ---------- */
+function setMove(w,id,i){
+  const lay=layout(w),cur=lay.indexOf(id),other=lay[i];if(cur<0||other==='race'||other==='shakeout')return;
+  lay[i]=id;lay[cur]=other;const m={};lay.forEach((x,j)=>{if(x)m[x]=j});S.moves[w]=m;
+}
+const ACT={
+  nav:d=>{view=d.v;try{location.hash=view}catch(e){}window.scrollTo(0,0)},
+  setup:()=>{const n=$('name-in');S.name=n?n.value.trim().slice(0,30):'';S.setup=true},
+  open:d=>{sheet={type:'workout',w:+d.w,id:d.id}},
+  close:()=>{sheet=null;draft=null},
+  wk:d=>{const w=+d.w,cw=Math.max(0,Math.min(11,weekOf(today())));openWeeks[w]=!(openWeeks[w]!==undefined?openWeeks[w]:w===cw)},
+  travel:d=>{if(S.travel[d.d])delete S.travel[d.d];else{S.travel[d.d]=true;toast('Marked away. Rides move to days at home when they can.')}},
+  equip:d=>{let e=(S.equip[d.d]||S.lastEquip||[]).slice();if(d.e==='none')e=e.includes('none')?[]:['none'];else{e=e.filter(x=>x!=='none');e=e.includes(d.e)?e.filter(x=>x!==d.e):e.concat(d.e)}S.equip[d.d]=e;S.lastEquip=e;delete S.pick[d.d]},
+  pick:d=>{S.pick[d.d]=d.o},
+  move:d=>{sheet={type:'move',w:+d.w,id:d.id}},
+  moveto:d=>{setMove(sheet.w,sheet.id,+d.i);sheet=null;toast('Moved')},
+  dotoday:d=>{const w=+d.w;setMove(w,d.id,diffDays(today(),weekStart(w)));toast('Moved to today');window.scrollTo(0,0)},
+  auto:d=>{delete S.moves[+d.w]},
+  skip:d=>{S.skip[d.k]=true;if(sheet&&sheet.type==='workout')sheet=null},
+  unskip:d=>{delete S.skip[d.k]},
+  log:d=>{openLog(+d.w,d.id,d.o);return false},
+  step:d=>{readDraft();draft.mins=Math.max(5,draft.mins+(+d.n));renderSheet();return false},
+  dr:d=>{readDraft();draft[d.f]=+d.n;renderSheet();return false},
+  savelog:()=>{readDraft();const fresh=!S.logs[draft.k];draft.ts=fresh?Date.now():draft.ts;S.logs[draft.k]=draft;delete S.skip[draft.k];const lv=Math.max(draft.knee,draft.elbow),d=draft;draft=null;sheet=null;
+    if(lv>=3)sheet={type:'msg',title:'Take care of that',body:'<div class="note bad">Rest for two days. If it is still sore, swollen, or hurts when you walk around, keep resting and let the family know. The next session will be an easy version.</div>'};
+    else if(lv===2)sheet={type:'msg',title:'Noted',body:'<div class="note warn">The next ride will have shorter aero blocks. Sit up as soon as it starts to complain. If the knee keeps aching in aero, have a bike shop check your saddle height.</div>'};
+    else if(d.feel===3)sheet={type:'msg',title:'Too hard',body:'<div class="note warn">That should have felt easier. Slow down next time. The plan works at an effort where you can still talk in sentences.</div>'};
+    else toast('Saved. Nice work.')},
+  dellog:()=>{delete S.logs[draft.k];draft=null;sheet=null;toast('Log deleted')},
+  timer:d=>{startTimer(+d.w,d.id,d.o);return false},
+  tpause:()=>{if(T&&!T.fin){T.run=!T.run;T.last=Date.now();tick()}return false},
+  tskip:()=>{if(T&&!T.fin){T.el=T.segs.slice(0,T.i+1).reduce((a,x)=>a+x.mins,0)*60000;tick()}return false},
+  tdone:()=>{if(!T)return false;const m=Math.max(1,Math.round(T.el/60000)),a=[T.w,T.id,T.optId];stopTimer();openLog(a[0],a[1],a[2],m);return false},
+  tclose:()=>{stopTimer();return false},
+  saveset:()=>{const n=$('set-name'),r=$('set-race');if(n)S.name=n.value.trim().slice(0,30);if(r&&/^\d{4}-\d{2}-\d{2}$/.test(r.value)&&r.value!==S.raceDate){S.raceDate=r.value;S.moves={}}toast('Saved')},
+  dist:()=>{S.dist=!S.dist},
+  summary:()=>{copyText(summaryText(),'Summary');return false},
+  backup:()=>{let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}copyText(code,'Backup code');return false},
+  restore:()=>{const el=$('restore-in');try{const o=JSON.parse(decodeURIComponent(escape(atob(el.value.trim()))));if(!o||o.v!==1||typeof o.logs!=='object')throw 0;S=Object.assign(defaults(),o);toast('Restored')}catch(e){toast('That code did not work. Paste the whole code.');return false}},
+  reset:()=>{if(!resetArmed){resetArmed=true;return}resetArmed=false;S=defaults();toast('Erased')}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');
+  if(!el){if(e.target.id==='scrim'){sheet=null;draft=null;renderSheet()}return}
+  const a=el.dataset.a;if(a!=='reset')resetArmed=false;
+  if(sheet&&sheet.type==='log'&&draft&&a!=='close'&&a!=='savelog'&&a!=='dellog'&&a!=='step'&&a!=='dr')return;
+  if(ACT[a]&&ACT[a](el.dataset)===false)return;
+  save();render();
+});
+document.addEventListener('submit',e=>e.preventDefault());
+
+function render(){
+  const t=today(),w=weekOf(t);
+  $('count').textContent=diffDays(race(),t)>0?diffDays(race(),t)+' days to go':diffDays(race(),t)===0?'Race day':'Raced';
+  $('sub').textContent=w<0?'Plan starts '+dShort(weekStart(0)):w>11?'56 miles on the bike':'Week '+(w+1)+' of 12 · '+WEEKS[w].phase;
+  document.querySelectorAll('.tab').forEach(b=>{if(b.dataset.v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('app').innerHTML=view==='plan'?viewPlan():view==='progress'?viewProgress():view==='guide'?viewGuide():viewToday();
+  renderSheet();
+}
+const VIEWS=['today','plan','progress','guide'];
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==view){view=v;render()}});
+function boot(d){
+  S=loadLocal()||(d&&d.state&&d.state.v===1?Object.assign(defaults(),d.state):defaults());
+  const v=location.hash.slice(1);view=VIEWS.includes(v)?v:(d&&VIEWS.includes(d.view)?d.view:'today');
+  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>({state:S,view}))}catch(e){}
+  render();
+  setInterval(()=>{if(!sheet&&!T&&view==='today'&&dkey(today())!==boot.day){boot.day=dkey(today());render()}},60000);
+}
+boot.day=dkey(today());
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(boot);else boot((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+</script>
+</body>
+</html>
