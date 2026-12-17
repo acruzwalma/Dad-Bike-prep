@@ -76,10 +76,10 @@ main{max-width:560px;margin:0 auto;padding:16px 16px calc(104px + env(safe-area-
 .effort b{font-family:var(--display);font-size:20px;letter-spacing:.03em;text-transform:uppercase}
 .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;background:var(--surface)}
 .bar i{display:block;min-width:3px}
-.p-aero{background:var(--sea)} .p-up{background:var(--coral)} .p-seat{background:var(--muted)}
+.p-aero{background:var(--sea)} .p-up{background:var(--coral)} .p-seat{background:var(--muted)} .p-walk{background:var(--good)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--sea)}
-.legend .l-plan::before{background:var(--tint);outline:1px solid var(--line)} .legend .l-up::before{background:var(--coral)} .legend .l-seat::before{background:var(--muted)}
+.legend .l-walk::before{background:var(--good)} .legend .l-seat::before{background:var(--muted)} .legend .l-plan::before{background:var(--tint);outline:1px solid var(--line)} .legend .l-up::before{background:var(--coral)} .legend .l-seat::before{background:var(--muted)}
 ol.steps,ul.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btn{min-height:50px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer;flex:1 1 auto;text-align:center}
@@ -169,7 +169,7 @@ details.more>div{padding:8px 0 0;display:flex;flex-direction:column;gap:12px}
 .timer{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;background:var(--bg);padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));gap:14px}
 .timer.open{display:flex}
 .t-pos{font-family:var(--display);font-weight:700;font-size:64px;line-height:.95;text-transform:uppercase;padding:18px;border-radius:16px;color:#fff;text-align:center}
-.t-pos.aero{background:#0A5FA8}.t-pos.up{background:#E4572E}.t-pos.seat{background:#3F5661}.t-pos.fin{background:#23774A}
+.t-pos.aero{background:#0A5FA8}.t-pos.up{background:#E4572E}.t-pos.walk{background:#23774A}.t-pos.seat{background:#3F5661}.t-pos.fin{background:#23774A}
 .t-clock{font-family:var(--display);font-weight:700;font-size:112px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
 .t-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;display:none;max-width:90%}
@@ -443,6 +443,7 @@ function workout(w,id){
     if(W.type==='race')return ride('Race-effort ride',W.mid,buildBlocks(W.mid,aero(),5),'Rehearse race pacing: 20 minutes aero, sit up, repeat.');
     return ride('Steady ride',W.mid,buildSteady(W.mid),'Keeps your legs turning between long rides.');
   }
+  if(id==='spin'&&!L&&S.travel[dkey(dateOf(w,'spin'))])return Object.assign(d,{kind:'mobility',title:'Stretch and walk',mins:30,effort:'easy',why:'You are away this day, so the bonus ride becomes a walk and a stretch.',lines:[],steps:['Walk 15 to 20 minutes at an easy pace'].concat(STRETCH),rule:'Stretch to a gentle pull, never into pain.'});
   if(id==='spin'){const st=W.spin>=45;return ride(st?'Extra steady ride':'Easy spin',W.spin,st?buildSteady(W.spin):buildSpin(W.spin),'A third ride spreads the work out, so the long ride is not most of your week. If you have a fourth day, spend it here first.',st?'steady':'easy')}
   if(id==='tune')return ride('Tune-up ride',40,buildPickups(40,4,2,3),'A few short brisk efforts keep the legs sharp without tiring them.','easy');
   if(id==='easy')return ride('Leg opener',30,buildPickups(30,3,1,4),'Short and easy. Just enough to stay loose.','easy');
@@ -469,30 +470,26 @@ const defFor=(w,id)=>w<0?preWorkout():workout(w,id);
 /* ---------- hotel options ---------- */
 const EQUIP=[['bike','Exercise bike'],['elliptical','Elliptical'],['treadmill','Treadmill'],['weights','Dumbbells'],['bands','My bands'],['pool','Pool'],['none','Nothing']];
 function seatify(b){return{segs:b.segs.map(s=>s.pos==='aero'?seg(s.effort==='brisk'?'Brisk':s.effort==='easy'?'Easy':'Steady',s.mins,'seat',s.effort,'Hands on the bars, shoulders relaxed.'):s),lines:b.lines.map(l=>l.replace(/ in aero/g,''))}}
-function hotelOptions(def,eq){
-  const has=x=>eq.includes(x),o=[];
+function hotelOptions(def){
   if(def.kind==='strength'){
     const sr=def.sets+(def.sets===1?' set':' sets')+' of '+def.reps+' of each move';
-    if(has('weights'))o.push({id:'db',title:'Same session, hotel dumbbells',mins:def.mins,effort:'easy',steps:[sr,'Use the weight nearest to what you lift at home, lighter if unsure'].concat(STRENGTH.map(x=>x.replace('Banded side steps, band above the knees','Side steps in a half squat (band if you packed it)').replace('Band row','One-arm dumbbell row, hand on a bench')))});
-    if(has('bands'))o.push({id:'band',title:'Band version',mins:def.mins,effort:'easy',steps:[sr,'Band squat to a chair: stand on the band, hands at your shoulders, 3 seconds down','Band hip hinge: stand on the band, flat back, stand tall','Step-ups on the hotel stairs, slow lowering','Single-leg glute bridge: pause 2 seconds at the top','Banded side steps: one rep is a step each way','Calf raises on one leg on a stair','Band row around a closed door handle','Dead bug: one rep is both sides']});
-    o.push({id:'room',title:'No equipment',mins:Math.min(def.mins,30),effort:'easy',steps:[sr,'Split squat holding a chair: 3 seconds down, shallow is fine, reps on each leg','Single-leg glute bridge: pause 2 seconds at the top','Step-ups on the hotel stairs, slow lowering','Calf raises on one leg on a stair','Side-lying leg raise, reps on each side','Dead bug: one rep is both sides','With no weights, make it harder by going slower, not by doing more']});
-    return o.slice(0,3);
+    return[
+      {id:'db',title:'Hotel dumbbells',mins:def.mins,effort:'easy',steps:[sr,'Use the weight nearest to what you lift at home, lighter if unsure'].concat(STRENGTH.map(x=>x.replace('Banded side steps, band above the knees','Side steps in a half squat (band if you packed it)').replace('Band row','One-arm dumbbell row, hand on a bench')))},
+      {id:'band',title:'My bands',mins:def.mins,effort:'easy',steps:[sr,'Band squat to a chair: stand on the band, hands at your shoulders, 3 seconds down','Band hip hinge: stand on the band, flat back, stand tall','Step-ups on the hotel stairs, slow lowering','Single-leg glute bridge: pause 2 seconds at the top','Banded side steps: one rep is a step each way','Calf raises on one leg on a stair','Band row around a closed door handle','Dead bug: one rep is both sides']},
+      {id:'room',title:'No equipment',mins:Math.min(def.mins,30),effort:'easy',steps:[sr,'Split squat holding a chair: 3 seconds down, shallow is fine, reps on each leg','Single-leg glute bridge: pause 2 seconds at the top','Step-ups on the hotel stairs, slow lowering','Calf raises on one leg on a stair','Side-lying leg raise, reps on each side','Dead bug: one rep is both sides','With no weights, make it harder by going slower, not by doing more']}];
   }
-  const m=def.mins,isLong=def.id==='long';
-  const base=isLong?buildBlocks(Math.min(m,90),20,5):{segs:def.segs,lines:def.lines};
-  if(has('bike')){
-    const b=seatify(base),d=isLong?Math.min(m,90):m;
-    o.push({id:'bike',bike:true,title:'Hotel bike ride',mins:d,effort:def.effort,segs:b.segs,steps:b.lines.concat(isLong&&m>90?['Capped at 1 h 30. Hotel saddles are not kind for longer, and the home trainer is the place for the long ride.']:[],['Bring your cycling shorts. Set the saddle at hip height before you start.'])});
-    if(isLong&&m>90&&has('elliptical'))o.push({id:'combo',bike:true,title:'Bike, then elliptical',mins:Math.min(m,135),effort:'steady',steps:['Ride the hotel bike for 1 h 30 as in the option above','Then '+(Math.min(m,135)-90)+' min on the elliptical at Steady','Drink a bottle an hour']});
-  }
-  if(has('elliptical')){const d=isLong?Math.min(m,75):Math.min(m,60);o.push({id:'ell',title:'Elliptical session',mins:d,effort:'steady',segs:[seg('Warm-up',5,'seat','easy','Easy strides.'),seg('Steady',d-10,'seat','steady','Smooth strides. Light grip on the handles.'),seg('Cool-down',5,'seat','easy','Ease off.')],steps:['5 min easy','Then '+(d-10)+' min at Steady','5 min easy to finish','Light grip on the handles.']})}
-  if(has('treadmill')){const d=Math.max(30,Math.min(m,60));o.push({id:'tread',title:'Incline walk',mins:d,effort:'steady',steps:['5 min flat at an easy pace','Then '+(d-10)+' min brisk walking at a 4 to 8% incline, at Steady','5 min flat to finish','Walk, do not run. It is kinder to the knees.']})}
-  if(has('pool'))o.push({id:'pool',title:'Pool session',mins:35,effort:'easy',steps:['30 to 40 min of easy swimming or brisk water walking']});
-  const walk={id:'walk',title:'Brisk walk outdoors',mins:Math.max(30,Math.min(m,60)),effort:'steady',steps:['Walk at a pace that warms you up, at Steady','Take the stairs or a hill if there is one','Finish with 5 min of easy stretching']};
-  const room={id:'room',title:'Room circuit, no equipment',mins:20,effort:'easy',steps:['2 rounds','Glute bridge: 12','Sit to stand from a chair: 10','Standing leg lift to the side: 12 each leg','Dead bug: 8 each side','Calf raises: 15']};
-  const out=o.slice(0,3);if(out.length<3)out.push(walk);if(out.length<3)out.push(room);
-  return out;
+  const m=def.mins,isLong=def.id==='long',ef=def.effort==='easy'?'easy':'steady';
+  const HB=120,base=isLong?buildBlocks(Math.min(m,HB),20,5):{segs:def.segs,lines:def.lines},b=seatify(base),db=isLong?Math.min(m,HB):m;
+  const de=isLong?Math.min(m,75):m,dw=Math.min(m,75);
+  const steady=(d,pos,lab,cue)=>[seg('Warm-up',5,pos,'easy','Ease in.'),seg(lab,d-10,pos,ef,cue),seg('Cool-down',5,pos,'easy','Ease off.')];
+  return[
+    {id:'bike',bike:true,title:'Exercise bike',tag:'Counts as your ride',mins:db,effort:def.effort,segs:b.segs,steps:b.lines.concat(isLong&&m>HB?['Capped at 2 h 00. A hotel bike cannot be set up like yours, and the home trainer is the place for the longest rides.']:[],['Bring your cycling shorts. Set the saddle at hip height before you start.'].concat(isLong&&db>60?['If the knee or the saddle starts to complain, stop there and log what you did.']:[]))},
+    {id:'ell',title:'Elliptical or treadmill',tag:'Keeps you moving',mins:de,effort:ef,segs:steady(de,'seat',ef==='easy'?'Easy':'Steady','Elliptical: smooth strides, light grip. Treadmill: brisk walk at a 4 to 8% incline.'),steps:['5 min easy','Then '+(de-10)+' min at '+(ef==='easy'?'Easy':'Steady'),'5 min easy to finish','Elliptical: smooth strides, light grip on the handles.','Treadmill: brisk walk at a 4 to 8% incline. Walk, do not run. It is kinder to the knees.']},
+    {id:'walk',title:'No gym: brisk walk',tag:'Keeps you moving',mins:dw,effort:ef,segs:steady(dw,'walk','Brisk walk','Walk at a pace that warms you up. Take stairs or a hill if there is one.'),steps:['5 min at an easy pace','Then '+(dw-10)+' min at '+(ef==='easy'?'Easy':'Steady')+'. Take stairs or a hill if there is one','5 min easy, then a few minutes of stretching']}];
 }
+const awayName=def=>def.kind==='strength'?'Hotel strength':def.id==='long'?'Long ride, away day':def.id==='mid'?'Midweek cardio':'Easy cardio';
+// best home day still ahead for a ride stuck on an away day
+function homeAlt(w,id){const from=Math.max(curIdx(w)+1,0);return relocate(w,S.set[w]?baseSlots(w):layout(w),id,from,{homeOnly:true,allowSwap:true})}
 
 /* ---------- progress maths ---------- */
 function readiness(){
@@ -510,14 +507,14 @@ const FLAG='<svg viewBox="0 0 30 20" width="27" height="18" style="border-radius
 const COQUI=w=>'<svg viewBox="0 0 120 92" width="'+w+'" height="'+Math.round(w*92/120)+'" aria-hidden="true"><g stroke="#5E4320" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M22 66c-10 2-16 9-14 15M98 66c10 2 16 9 14 15" fill="none" stroke-width="7" stroke="#B5843F"/><ellipse cx="24" cy="62" rx="15" ry="11" fill="#B5843F" transform="rotate(-25 24 62)"/><ellipse cx="96" cy="62" rx="15" ry="11" fill="#B5843F" transform="rotate(25 96 62)"/><ellipse cx="60" cy="58" rx="33" ry="24" fill="#C99A52"/><ellipse cx="60" cy="64" rx="21" ry="14" fill="#F1DDB0" stroke="none"/><ellipse cx="60" cy="38" rx="29" ry="19" fill="#C99A52"/><circle cx="41" cy="22" r="11.5" fill="#C99A52"/><circle cx="79" cy="22" r="11.5" fill="#C99A52"/><circle cx="41" cy="22" r="7.5" fill="#FFF7DF" stroke-width="2"/><circle cx="79" cy="22" r="7.5" fill="#FFF7DF" stroke-width="2"/><ellipse cx="41" cy="22" rx="4.2" ry="2.8" fill="#2A1C0A" stroke="none"/><ellipse cx="79" cy="22" rx="4.2" ry="2.8" fill="#2A1C0A" stroke="none"/><path d="M45 44q15 9 30 0" fill="none"/><path d="M44 76v8M76 76v8" stroke-width="6" stroke="#B5843F"/></g><g fill="#E9C98A" stroke="#5E4320" stroke-width="2"><circle cx="8" cy="83" r="4.5"/><circle cx="112" cy="83" r="4.5"/><circle cx="38" cy="86" r="4"/><circle cx="50" cy="86" r="4"/><circle cx="70" cy="86" r="4"/><circle cx="82" cy="86" r="4"/></g></svg>';
 const ICON_PLANE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>';
 const PAINW=['None','Mild','Moderate','Bad'],FEELW=['Easy','About right','Hard','Too hard'];
-const posName={aero:'Aero',up:'Sitting up',seat:'Seated'};
+const posName={aero:'Aero',up:'Sitting up',seat:'Elliptical or treadmill',walk:'Walking'};
 function segBar(segs){const kinds=[...new Set(segs.map(s=>s.pos))];
   return'<div class="bar" aria-hidden="true">'+segs.map(s=>'<i class="p-'+s.pos+'" style="flex:'+s.mins+'"></i>').join('')+'</div><div class="legend">'+kinds.map(p=>'<span class="l-'+p+'">'+posName[p]+'</span>').join('')+'</div>';}
 function lastTime(def){
   const l=allLogs().find(x=>x.k!==def.k&&x.id===def.id);if(!l)return'';
   return'<p class="small muted">Last time ('+dShort(parse(l.date))+'): '+fmt(l.mins)+(l.lbs?', squat weight '+l.lbs+' lb':'')+', felt '+FEELW[l.feel||0].toLowerCase()+', '+painWords(l).toLowerCase()+'.</p>';
 }
-function logSummary(l){return'<div class="note good"><b>Done: '+fmt(l.mins)+'</b>'+(l.miles?' · '+l.miles+' mi':'')+(l.lbs?' · squat '+l.lbs+' lb':'')+(l.hotel?' · '+esc(l.hotel):'')+'<br><span class="small">Felt '+FEELW[l.feel||0].toLowerCase()+' · '+painWords(l)+(l.note?'<br>'+esc(l.note):'')+'</span></div>'}
+function logSummary(l){return'<div class="note good"><b>Done: '+fmt(l.mins)+'</b>'+(l.miles?' · '+l.miles+' mi':'')+(l.lbs?' · squat '+l.lbs+' lb':'')+'<br><span class="small">Felt '+FEELW[l.feel||0].toLowerCase()+' · '+painWords(l)+(l.note?'<br>'+esc(l.note):'')+'</span></div>'}
 
 function card(def,opts){
   opts=opts||{};const w=def.w,L=S.logs[def.k],skipped=S.skip[def.k],date=w<0?today():dateOf(w,def.id),dk=dkey(date);
@@ -526,8 +523,9 @@ function card(def,opts){
   const A=' data-w="'+w+'" data-id="'+def.id+'"',foot=[];
   let h='<section class="card'+(opts.today?' today':'')+(L?' done':'')+'">';
   h+='<div class="row between"><div class="eyebrow">'+(opts.today?'Today · '+dShort(date):dLong(date))+'</div><div class="row">'+(away?'<span class="badge away">Away</span>':'')+'<span class="badge '+(def.must?'must">Must-do':'bonus">Bonus')+'</span></div></div>';
-  h+='<h2 class="w-title">'+esc(def.title)+'</h2>';
-  if(def.mins&&!away)h+='<div class="big">'+fmt(def.mins)+'</div>';
+  const optsH=away&&!L&&!skipped?hotelOptions(def):null,pick=optsH?optsH.find(o=>o.id===S.pick[dk]):null;
+  h+='<h2 class="w-title">'+esc(L?(L.hotel||def.title):pick?pick.title:away?awayName(def):def.title)+'</h2>';
+  if(!away&&def.mins)h+='<div class="big">'+fmt(def.mins)+'</div>';else if(pick)h+='<div class="big">'+fmt(pick.mins)+'</div>';
   if(tag)h+='<div class="small muted">'+tag+'</div>';
   warn.forEach(n=>{h+='<div class="note '+n.t+'">'+esc(n.x)+'</div>'});
   if(L)h+=logSummary(L);
@@ -536,14 +534,19 @@ function card(def,opts){
     const ask=w>=0?missedAsk(w,def.id):null;let detail='';
     if(ask)h+='<div class="ask"><b>This was planned for '+dLong(ask)+'. Did you do it?</b><div class="mini"><button class="btn" data-a="didyes"'+A+'>Yes, log it</button><button class="btn" data-a="didno"'+A+'>No, not yet</button></div></div>';
     if(away){
-      const eq=S.equip[dk]||S.lastEquip||[],optsH=hotelOptions(def,eq),pick=optsH.find(o=>o.id===S.pick[dk])||optsH[0];
-      h+='<div class="lab">What does the hotel have?</div><div class="chips">'+EQUIP.map(e=>'<button class="chip" data-a="equip" data-d="'+dk+'" data-e="'+e[0]+'" aria-pressed="'+eq.includes(e[0])+'">'+e[1]+'</button>').join('')+'</div>';
-      h+='<div class="lab">Pick one</div>'+optsH.map(o=>'<button class="opt" data-a="pick" data-d="'+dk+'" data-o="'+o.id+'" aria-pressed="'+(o===pick)+'"><div class="row between"><h3>'+esc(o.title)+'</h3><b>'+fmt(o.mins)+'</b></div></button>').join('');
-      h+='<div class="btns"><button class="btn primary" data-a="'+(pick.segs?'timer':'log')+'"'+A+' data-o="'+pick.id+'">'+(pick.segs?'Start timer':'Log it as done')+'</button></div>';
-      if(pick.segs)foot.push('<button class="btn" data-a="log"'+A+' data-o="'+pick.id+'">Log without the timer</button>');
-      const alt=(RIDES.has(def.id)&&S.set[w]&&dk===dkey(today()))?relocate(w,baseSlots(w),def.id,curIdx(w)+1,{homeOnly:true,allowSwap:true}):null;
-      if(alt)h+='<div class="mini"><button class="btn" data-a="homeday"'+A+'>Or do it '+dLong(addDays(weekStart(w),alt.moves[0].to))+' at home</button></div>';
-      detail=(def.kind!=='strength'?'<div class="effort"><b>'+pick.effort+'</b><br>'+TALK[pick.effort]+'</div>':'')+(pick.segs?segBar(pick.segs):'')+'<ul class="steps">'+pick.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+      const alt=RIDES.has(def.id)?homeAlt(w,def.id):null,altDay=alt?dLong(addDays(weekStart(w),alt.moves[0].to)):'';
+      if(def.id==='long'&&alt&&!pick)h+='<div class="note">The long ride is best done at home on the trainer. A hotel bike tops out at 2 h 00.</div><div class="btns"><button class="btn primary" data-a="homeday"'+A+'>Move it to '+altDay+' at home</button></div>';
+      if(!pick){
+        h+='<div class="lab">'+(def.id==='long'&&alt?'Or pick what you can do today':'Pick what you can do today')+'</div>'+optsH.map(o=>'<button class="opt" data-a="pick" data-d="'+dk+'" data-o="'+o.id+'" aria-pressed="false"><div class="row between"><h3>'+esc(o.title)+'</h3><b>'+fmt(o.mins)+'</b></div>'+(o.tag?'<span class="small '+(o.bike?'':'muted')+'" style="'+(o.bike?'color:var(--good);font-weight:700':'')+'">'+o.tag+'</span>':'')+'</button>').join('');
+        if(alt&&def.id!=='long')h+='<div class="mini"><button class="btn" data-a="homeday"'+A+'>Or do it '+altDay+' at home</button></div>';
+        detail='<p class="muted" style="margin:0">'+esc(def.why)+'</p>';
+      }else{
+        h+='<div class="btns"><button class="btn primary" data-a="'+(pick.segs?'timer':'log')+'"'+A+' data-o="'+pick.id+'">'+(pick.segs?'Start timer':'Log it as done')+'</button></div>';
+        h+='<p style="margin:0">'+esc(pick.steps[0])+'</p>';
+        if(pick.segs)foot.push('<button class="btn" data-a="log"'+A+' data-o="'+pick.id+'">Log without the timer</button>');
+        foot.push('<button class="btn" data-a="pick" data-d="'+dk+'" data-o="">Choose a different one</button>');
+        detail=(def.kind!=='strength'?'<div class="effort"><b>'+pick.effort+'</b><br>'+TALK[pick.effort]+'</div>':'')+(pick.segs?segBar(pick.segs):'')+'<ul class="steps">'+pick.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(def.rule?'<div class="note">'+esc(def.rule)+'</div>':'');
+      }
     }else{
       h+='<div class="btns"><button class="btn primary" data-a="'+(def.segs?'timer':'log')+'"'+A+'>'+(def.segs?'Start timer':'Log it as done')+'</button></div>';
       if(def.segs)foot.push('<button class="btn" data-a="log"'+A+'>Log without the timer</button>');
@@ -651,7 +654,7 @@ function viewProgress(){
   h+='<section class="card"><div class="eyebrow">What the race needs</div><table><tr><th>Average speed</th><th>56 miles takes</th></tr><tr><td>13 mph</td><td>4 h 18</td></tr><tr><td>14 mph</td><td>4 h 00</td></tr><tr><td>15 mph</td><td>3 h 44</td></tr><tr><td>16 mph</td><td>3 h 30</td></tr></table><p class="small muted" style="margin:0">The bike course has closed 5 to 5½ hours after the swim start in past years, and your swimmer’s time counts. Check this year’s athlete guide.</p></section>';
   h+='<section class="card"><div class="row between"><div class="eyebrow">Past workouts</div><span class="muted small">'+logs.length+' logged</span></div>';
   if(!logs.length)h+='<p class="muted" style="margin:0">Nothing logged yet. Every session you log shows up here, newest first, with how it felt and how the knee and elbow were.</p>';
-  else h+='<div class="list">'+logs.map(l=>'<div class="li"><div class="grow"><span class="li-t">'+esc(l.title)+' · '+fmt(l.mins)+(l.miles?' · '+l.miles+' mi':'')+(l.lbs?' · squat '+l.lbs+' lb':'')+'</span><br><span class="small muted">'+dShort(parse(l.date))+(l.w>=0?' · week '+(l.w+1):'')+(l.hotel?' · away: '+esc(l.hotel):'')+'<br>Felt '+FEELW[l.feel||0].toLowerCase()+' · '+painWords(l)+(l.note?'<br>'+esc(l.note):'')+'</span></div>'+(l.w>=0?'<button class="btn" style="flex:none" data-a="log" data-w="'+l.w+'" data-id="'+l.id+'">Edit</button>':'')+'</div>').join('')+'</div>';
+  else h+='<div class="list">'+logs.map(l=>'<div class="li"><div class="grow"><span class="li-t">'+esc(l.title)+' · '+fmt(l.mins)+(l.miles?' · '+l.miles+' mi':'')+(l.lbs?' · squat '+l.lbs+' lb':'')+'</span><br><span class="small muted">'+dShort(parse(l.date))+(l.w>=0?' · week '+(l.w+1):'')+(l.hotel?' · away day':'')+'<br>Felt '+FEELW[l.feel||0].toLowerCase()+' · '+painWords(l)+(l.note?'<br>'+esc(l.note):'')+'</span></div>'+(l.w>=0?'<button class="btn" style="flex:none" data-a="log" data-w="'+l.w+'" data-id="'+l.id+'">Edit</button>':'')+'</div>').join('')+'</div>';
   h+='<div class="btns"><button class="btn" data-a="summary">Copy a summary to text to family</button></div></section>';
   return h;
 }
@@ -666,7 +669,7 @@ function viewGuide(){
   h+=D('Pain and safety rules','<ul><li><b>None or mild:</b> carry on.</li><li><b>Moderate:</b> finish easy and sitting up. The app shortens the aero blocks next time.</li><li><b>Bad, or it changes how you pedal:</b> stop the session. Rest two days. If it is still sore, swollen, or hurts when you walk, keep resting and let the family know before you ride again.</li><li><b>Stop at once and get help</b> for chest pain or pressure, unusual shortness of breath, dizziness, feeling faint, or a racing or irregular heartbeat.</li><li>Missing a session is fine. Never make it up by doubling the next one.</li></ul><p class="small muted">This plan is general guidance, not medical advice.</p>');
   h+=D('Eating and drinking','<ul><li>Rides under 75 minutes: water is enough.</li><li>Longer rides: about one bottle an hour, and 30 to 60 grams of carbohydrate an hour. That is a banana, a bar or a gel every 30 to 40 minutes.</li><li>Use a drink with electrolytes on the long rides. San Juan will be hot and humid.</li><li>Practise with the food and drink you will use on race day. Nothing new on race day.</li><li>Indoors, run a fan and put a towel on the bars.</li></ul>');
   h+=D('Getting ready for heat and the road','<ul><li>The race will be about 83°F and humid, straight out of winter. From week 9, on one easy ride a week, turn the fan down for the last 15 to 20 minutes and drink more. Stop if you feel dizzy, chilled or unwell.</li><li>Arrive at least two days early if you can.</li><li>Race day will be your first long ride outdoors since last year. The Saturday shakeout ride covers brakes, gears and bottles.</li><li>Ride on the right, hold a straight line, and look behind before moving out.</li><li>The longest training ride is 3 h 15. With no coasting on a trainer, that is close to four hours of road riding.</li></ul>');
-  h+=D('Away days and changing days','<ul><li><b>Start of the week:</b> the app asks which days you are away. Tap them and set the week. The long ride goes to a day at home, weekend first, and the midweek ride to another day at home. Strength can land on an away day, because it works in any hotel.</li><li><b>After that the week stays put.</b> If you mark another away day, only the ride on that day moves, and the app shows you what changed, with an undo.</li><li><b>Looking ahead:</b> in the Plan you can tap planes on any future week. They are already ticked when that week starts.</li><li><b>Away today?</b> Tap “I am away this day” on the workout. It stays on today and shows hotel options. A hotel bike caps the long ride at 1 h 30.</li><li><b>Did it on a different day?</b> Open the workout from the week strip or the Plan and log it. You can set the day you did it.</li><li><b>Forgot to log?</b> The next day the app asks “Did you do it?” and files it on the right day.</li><li><b>Nothing logged for a whole week?</b> The app asks whether you trained. If you did, you add the sessions in one step. If you were off, the first week back repeats your last midweek ride and strength session, and after two weeks or more off the long ride matches your longest instead of adding to it.</li><li>Once the week is over, let it go. Never double up the following week.</li><li>Pack your bands, cycling shorts and a water bottle. They weigh nothing.</li></ul>');
+  h+=D('Away days and changing days','<ul><li><b>Start of the week:</b> the app asks which days you are away. Tap them and set the week. The long ride goes to a day at home, weekend first, and the midweek ride to another day at home. Strength can land on an away day, because it works in any hotel.</li><li><b>After that the week stays put.</b> If you mark another away day, only the ride on that day moves, and the app shows you what changed, with an undo.</li><li><b>Looking ahead:</b> in the Plan you can tap planes on any future week. They are already ticked when that week starts.</li><li><b>On an away day</b> the workout shows two or three choices: hotel dumbbells, bands or no equipment for strength; exercise bike, elliptical or treadmill, or a brisk walk for cardio. Tap the one you can do. Only the exercise bike counts as a ride. A hotel bike caps the long ride at 2 h 00, so the app offers to move the long ride home first.</li><li><b>Bonus rides</b> never land on an away day. If one would, it becomes a walk and a stretch.</li><li><b>Forgot to mark a day?</b> Tap “I am away this day” on the workout. It stays on today and shows the choices.</li><li><b>Did it on a different day?</b> Open the workout from the week strip or the Plan and log it. You can set the day you did it.</li><li><b>Forgot to log?</b> The next day the app asks “Did you do it?” and files it on the right day.</li><li><b>Nothing logged for a whole week?</b> The app asks whether you trained. If you did, you add the sessions in one step. If you were off, the first week back repeats your last midweek ride and strength session, and after two weeks or more off the long ride matches your longest instead of adding to it.</li><li>Once the week is over, let it go. Never double up the following week.</li><li>Pack your bands, cycling shorts and a water bottle. They weigh nothing.</li></ul>');
   h+=D('Race week checklist','<ul><li>Bike serviced: tyres, brakes, chain, shifting.</li><li>Helmet, shoes, shorts, sunglasses, sunscreen.</li><li>Two bottles and your own race food.</li><li>Read the athlete guide: start time, relay hand-off, cut-off times.</li><li>Saturday: shakeout ride, then feet up.</li><li>Sunday: start easy, sit up every 20 minutes, drink early and often.</li></ul>');
   h+='<section class="card"><div class="eyebrow">Settings</div><div class="field"><label for="set-name">First name</label><input id="set-name" autocomplete="given-name" value="'+esc(S.name)+'"></div><div class="field"><label for="set-race">Race date</label><input id="set-race" type="date" value="'+esc(S.raceDate)+'"><span class="small muted">Listed for Sunday, March 14, 2027. Confirm on the race website. The 12 weeks count back from this date.</span></div><div class="btns"><button class="btn" data-a="saveset">Save settings</button></div><div class="btns"><button class="btn'+(S.dist?' on':'')+'" data-a="dist">'+(S.dist?'Logging miles: on':'My trainer shows distance: log miles too')+'</button></div></section>';
   h+='<section class="card"><div class="eyebrow">Put it on your home screen</div><p style="margin:0">In Safari, tap the Share button, then “Add to Home Screen”. It then opens like any other app.</p></section>';
@@ -698,8 +701,8 @@ function renderSheet(){
 }
 function openLog(w,id,optId,mins,date){
   const def=defFor(w,id),L=S.logs[def.k];let opt=null;
-  if(w>=0&&optId){const dk=dkey(dateOf(w,id));opt=hotelOptions(def,S.equip[dk]||S.lastEquip||[]).find(o=>o.id===optId)}
-  draft=L?Object.assign({},L):{k:def.k,w,id,title:def.title,kind:def.kind,brisk:def.brisk,planned:def.mins,mins:mins||(opt?opt.mins:def.mins)||60,feel:1,knee:0,elbow:0,note:'',miles:'',hotel:opt?opt.title:'',alt:!!(opt&&def.kind==='bike'&&!opt.bike),date:dkey(today())};
+  if(w>=0&&optId)opt=hotelOptions(def).find(o=>o.id===optId);
+  draft=L?Object.assign({},L):{k:def.k,w,id,title:opt?opt.title:def.title,kind:def.kind,brisk:def.brisk,planned:def.mins,mins:mins||(opt?opt.mins:def.mins)||60,feel:1,knee:0,elbow:0,note:'',miles:'',hotel:opt?opt.title:'',alt:!!(opt&&def.kind==='bike'&&!opt.bike),date:dkey(today())};
   if(id==='race'&&!L)draft.mins=mins||225;
   if(date&&!L)draft.date=date;
   sheet={type:'log'};renderSheet();
@@ -724,7 +727,7 @@ function sound(){try{actx=actx||new(window.AudioContext||window.webkitAudioConte
 async function keepAwake(){try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen')}catch(e){}}
 function timerSegs(w,id,optId){
   const def=defFor(w,id);let segs=def.segs,title=def.title;
-  if(optId&&w>=0){const dk=dkey(dateOf(w,id)),o=hotelOptions(def,S.equip[dk]||S.lastEquip||[]).find(x=>x.id===optId);if(o&&o.segs){segs=o.segs;title=o.title}}
+  if(optId&&w>=0){const o=hotelOptions(def).find(x=>x.id===optId);if(o&&o.segs){segs=o.segs;title=o.title}}
   return segs?{segs,title}:null;
 }
 function saveTimer(){if(T)S.timer={w:T.w,id:T.id,optId:T.optId||'',el:T.el,last:Date.now(),run:T.run};else S.timer=null;lastSave=Date.now();save()}
@@ -814,13 +817,12 @@ const ACT={
     if(x&&RIDES.has(x)&&!isLogged(w,x)){const r=relocate(w,base,x,t<0?0:t,{homeOnly:true,allowSwap:true});
       if(r){undo={w,slots:S.set[w].slots.slice(),date};S.set[w].slots=r.slots;sheet={type:'moved',w,date,moves:r.moves}}}},
   undomove:()=>{if(undo){S.set[undo.w].slots=undo.slots;delete S.travel[undo.date];undo=null}sheet=null;toast('Put back')},
-  homeday:d=>{const w=+d.w,r=relocate(w,baseSlots(w),d.id,curIdx(w)+1,{homeOnly:true,allowSwap:true});if(r){S.set[w].slots=r.slots;toast('Moved to '+dLong(addDays(weekStart(w),r.moves[0].to)))}if(sheet&&sheet.type==='workout')sheet=null},
+  homeday:d=>{const w=+d.w,r=homeAlt(w,d.id);if(r){if(S.set[w])S.set[w].slots=r.slots;else setMove(w,d.id,r.moves[0].to);toast('Moved to '+dLong(addDays(weekStart(w),r.moves[0].to)))}if(sheet&&sheet.type==='workout')sheet=null},
   wkday:d=>{if(S.travel[d.d])delete S.travel[d.d];else S.travel[d.d]=true},
   wkset:()=>{const w=weekOf(today());S.weekAsked[w]=true;setWeek(w);toast('Week set.')},
   didyes:d=>{const w=+d.w,ask=missedAsk(w,d.id);openLog(w,d.id,undefined,undefined,ask?dkey(ask):undefined);return false},
   didno:d=>{const w=+d.w;S.did[kOf(w,d.id)]=true;if(S.set[w])S.set[w].slots=layout(w);if(sheet&&sheet.type==='workout')sheet=null},
-  equip:d=>{let e=(S.equip[d.d]||S.lastEquip||[]).slice();if(d.e==='none')e=e.includes('none')?[]:['none'];else{e=e.filter(x=>x!=='none');e=e.includes(d.e)?e.filter(x=>x!==d.e):e.concat(d.e)}S.equip[d.d]=e;S.lastEquip=e;delete S.pick[d.d]},
-  pick:d=>{S.pick[d.d]=d.o},
+  pick:d=>{if(d.o)S.pick[d.d]=d.o;else delete S.pick[d.d]},
   move:d=>{sheet={type:'move',w:+d.w,id:d.id}},
   moveto:d=>{setMove(sheet.w,sheet.id,+d.i);sheet=null;toast('Moved')},
   dotoday:d=>{const w=+d.w;if(setMove(w,d.id,diffDays(today(),weekStart(w)))){toast('Moved to today');window.scrollTo(0,0)}else sheet={type:'workout',w,id:d.id}},
